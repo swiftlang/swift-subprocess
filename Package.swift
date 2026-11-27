@@ -36,7 +36,15 @@ let package = Package(
         .library(
             name: "Subprocess",
             targets: ["Subprocess"]
-        )
+        ),
+        .library(
+            name: "SubprocessCommands",
+            targets: ["SubprocessCommands"]
+        ),
+        .plugin(
+            name: "GenerateTypedCommands",
+            targets: ["GenerateTypedCommands"]
+        ),
     ],
     traits: [
         "SubprocessFoundation",
@@ -59,6 +67,66 @@ let package = Package(
                 .enableExperimentalFeature("Lifetimes"),
                 .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
             ] + packageSwiftSettings
+        ),
+        .target(
+            name: "SubprocessCommands",
+            dependencies: [
+                "Subprocess",
+                systemPackageDependency,
+            ],
+            path: "Sources/SubprocessCommands",
+            swiftSettings: [
+                .enableExperimentalFeature("StrictConcurrency"),
+                .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            ] + packageSwiftSettings
+        ),
+        .plugin(
+            name: "GenerateTypedCommands",
+            capability: .buildTool(),
+            dependencies: ["generate-typed-commands"]
+        ),
+        .executableTarget(
+            name: "generate-typed-commands",
+            dependencies: [
+                "TypedCommandGenerator"
+            ],
+            path: "Sources/generate-typed-commands",
+            swiftSettings: packageSwiftSettings
+        ),
+        .target(
+            name: "TypedCommandGenerator",
+            path: "Sources/TypedCommandGenerator",
+            swiftSettings: packageSwiftSettings
+        ),
+        .testTarget(
+            name: "TypedCommandGeneratorTests",
+            dependencies: [
+                "TypedCommandGenerator"
+            ],
+            resources: [
+                .copy("Fixtures")
+            ],
+            swiftSettings: packageSwiftSettings
+        ),
+        .testTarget(
+            name: "GeneratedCommandsTests",
+            dependencies: [
+                "Subprocess",
+                "SubprocessCommands",
+                systemPackageDependency,
+            ],
+            exclude: ["Stress", "subprocess-commands.json"],
+            swiftSettings: packageSwiftSettings,
+            plugins: ["GenerateTypedCommands"]
+        ),
+        .testTarget(
+            name: "SubprocessCommandsTests",
+            dependencies: [
+                "Subprocess",
+                "SubprocessCommands",
+                systemPackageDependency,
+            ],
+            swiftSettings: packageSwiftSettings
         ),
         .testTarget(
             name: "SubprocessTests",

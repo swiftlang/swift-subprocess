@@ -1,0 +1,21 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "echo",
+    "abstract": "Write arguments to standard output.",
+    "arguments": [
+      {
+        "kind": "flag",
+        "valueName": "no_newline",
+        "names": [{ "kind": "short", "name": "n" }],
+        "abstract": "Do not print the trailing newline."
+      },
+      {
+        "kind": "positional",
+        "valueName": "text",
+        "isOptional": true,
+        "isRepeating": true
+      }
+    ]
+  }
+}

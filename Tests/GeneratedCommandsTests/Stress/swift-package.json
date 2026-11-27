@@ -1,0 +1,4642 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "abstract": "Perform operations on Swift packages",
+    "arguments": [
+      {
+        "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "package-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "package-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "package-path"
+      },
+      {
+        "abstract": "Specify the shared cache directory path",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "cache-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "cache-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "cache-path"
+      },
+      {
+        "abstract": "Specify the shared configuration directory path",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "config-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "config-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "config-path"
+      },
+      {
+        "abstract": "Specify the shared security directory path",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "security-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "security-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "security-path"
+      },
+      {
+        "abstract": "Specify a custom scratch directory path (default .build)",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "scratch-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "scratch-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "scratch-path"
+      },
+      {
+        "abstract": "Path to the directory containing installed Swift SDKs",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "swift-sdks-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "swift-sdks-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "swift-sdks-path"
+      },
+      {
+        "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "toolset"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "toolset"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "toolset"
+      },
+      {
+        "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "pkg-config-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "pkg-config-path"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "pkg-config-path"
+      },
+      {
+        "abstract": "Use a shared cache when fetching dependencies",
+        "defaultValue": "--enable-dependency-cache",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-dependency-cache"
+          },
+          {
+            "kind": "long",
+            "name": "disable-dependency-cache"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-dependency-cache"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-dependency-cache"
+      },
+      {
+        "defaultValue": "--enable-build-manifest-caching",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-build-manifest-caching"
+          },
+          {
+            "kind": "long",
+            "name": "disable-build-manifest-caching"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-build-manifest-caching"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-build-manifest-caching"
+      },
+      {
+        "abstract": "Caching mode of Package.swift manifests (shared: shared cache, local: package's build directory, none: disabled)",
+        "defaultValue": "shared",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "manifest-cache"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "manifest-cache"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "manifest-cache"
+      },
+      {
+        "abstract": "Whether to use prebuilt swift-syntax libraries for macros",
+        "defaultValue": "--disable-experimental-prebuilts",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-experimental-prebuilts"
+          },
+          {
+            "kind": "long",
+            "name": "disable-experimental-prebuilts"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-experimental-prebuilts"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-experimental-prebuilts"
+      },
+      {
+        "abstract": "Increase verbosity to include informational output",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "verbose"
+          },
+          {
+            "kind": "short",
+            "name": "v"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "verbose"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "verbose"
+      },
+      {
+        "abstract": "Increase verbosity to include debug output",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "very-verbose"
+          },
+          {
+            "kind": "long",
+            "name": "vv"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "very-verbose"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "very-verbose"
+      },
+      {
+        "abstract": "Decrease verbosity to only include error output.",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "quiet"
+          },
+          {
+            "kind": "short",
+            "name": "q"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "quiet"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "quiet"
+      },
+      {
+        "abstract": "Disable using the sandbox when executing subprocesses",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "disable-sandbox"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "disable-sandbox"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "disable-sandbox"
+      },
+      {
+        "abstract": "Use netrc file even in cases where other credential stores are preferred",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "netrc"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "netrc"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "netrc"
+      },
+      {
+        "abstract": "Load credentials from a netrc file",
+        "defaultValue": "--enable-netrc",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-netrc"
+          },
+          {
+            "kind": "long",
+            "name": "disable-netrc"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-netrc"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-netrc"
+      },
+      {
+        "abstract": "Specify the netrc file path",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "netrc-file"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "netrc-file"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "netrc-file"
+      },
+      {
+        "abstract": "Search credentials in macOS keychain",
+        "defaultValue": "--enable-keychain",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-keychain"
+          },
+          {
+            "kind": "long",
+            "name": "disable-keychain"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-keychain"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-keychain"
+      },
+      {
+        "defaultValue": "strict",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "resolver-fingerprint-checking"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "resolver-fingerprint-checking"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "resolver-fingerprint-checking"
+      },
+      {
+        "defaultValue": "warn",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "resolver-signing-entity-checking"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "resolver-signing-entity-checking"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "resolver-signing-entity-checking"
+      },
+      {
+        "abstract": "Validate signature of a signed package release downloaded from registry",
+        "defaultValue": "--enable-signature-validation",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-signature-validation"
+          },
+          {
+            "kind": "long",
+            "name": "disable-signature-validation"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-signature-validation"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-signature-validation"
+      },
+      {
+        "defaultValue": "--enable-prefetching",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-prefetching"
+          },
+          {
+            "kind": "long",
+            "name": "disable-prefetching"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-prefetching"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-prefetching"
+      },
+      {
+        "abstract": "Only use versions from the Package.resolved file and fail resolution if it is out-of-date",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "force-resolved-versions"
+          },
+          {
+            "kind": "long",
+            "name": "disable-automatic-resolution"
+          },
+          {
+            "kind": "long",
+            "name": "only-use-versions-from-resolved-file"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "force-resolved-versions"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "force-resolved-versions"
+      },
+      {
+        "abstract": "Skip updating dependencies from their remote during a resolution",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "skip-update"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "skip-update"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "skip-update"
+      },
+      {
+        "abstract": "disable source control to registry transformation",
+        "defaultValue": "--disable-scm-to-registry-transformation",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "disable-scm-to-registry-transformation"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "disable-scm-to-registry-transformation"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "disable-scm-to-registry-transformation"
+      },
+      {
+        "abstract": "look up source control dependencies in the registry and use their registry identity when possible to help deduplicate across the two origins",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "use-registry-identity-for-scm"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "use-registry-identity-for-scm"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "use-registry-identity-for-scm"
+      },
+      {
+        "abstract": "look up source control dependencies in the registry and use the registry to retrieve them instead of source control when possible",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "replace-scm-with-registry"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "replace-scm-with-registry"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "replace-scm-with-registry"
+      },
+      {
+        "abstract": "Default registry URL to use, instead of the registries.json configuration file",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "default-registry-url"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "default-registry-url"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "default-registry-url"
+      },
+      {
+        "abstract": "Build with configuration",
+        "allValues": [
+          "debug",
+          "release"
+        ],
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "configuration"
+          },
+          {
+            "kind": "short",
+            "name": "c"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "configuration"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "configuration"
+      },
+      {
+        "abstract": "Pass flag through to all C compiler invocations",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "Xcc"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "Xcc"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "Xcc"
+      },
+      {
+        "abstract": "Pass flag through to all Swift compiler invocations",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "Xswiftc"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "Xswiftc"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "Xswiftc"
+      },
+      {
+        "abstract": "Pass flag through to all linker invocations",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "Xlinker"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "Xlinker"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "Xlinker"
+      },
+      {
+        "abstract": "Pass flag through to all C++ compiler invocations",
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "Xcxx"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "Xcxx"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "Xcxx"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "triple"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "triple"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "triple"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "sdk"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "sdk"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "sdk"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "toolchain"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "toolchain"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "toolchain"
+      },
+      {
+        "abstract": "Filter for selecting a specific Swift SDK to build with",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "swift-sdk"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "swift-sdk"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "swift-sdk"
+      },
+      {
+        "abstract": "Turn on runtime checks for erroneous behavior, possible values: address, thread, undefined, scudo",
+        "allValues": [
+          "address",
+          "thread",
+          "undefined",
+          "scudo"
+        ],
+        "isOptional": true,
+        "isRepeating": true,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "sanitize"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "sanitize"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "sanitize"
+      },
+      {
+        "abstract": "Enable or disable indexing-while-building feature",
+        "defaultValue": "--auto-index-store",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "auto-index-store"
+          },
+          {
+            "kind": "long",
+            "name": "enable-index-store"
+          },
+          {
+            "kind": "long",
+            "name": "disable-index-store"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "auto-index-store"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "auto-index-store"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-parseable-module-interfaces"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-parseable-module-interfaces"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-parseable-module-interfaces"
+      },
+      {
+        "abstract": "The number of jobs to spawn in parallel during the build process",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "jobs"
+          },
+          {
+            "kind": "short",
+            "name": "j"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "jobs"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "jobs"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "use-integrated-swift-driver"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "use-integrated-swift-driver"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "use-integrated-swift-driver"
+      },
+      {
+        "abstract": "A flag that indicates this build should check whether targets only import their explicitly-declared dependencies",
+        "allValues": [
+          "none",
+          "warn",
+          "error"
+        ],
+        "defaultValue": "none",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "explicit-target-dependency-import-check"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "explicit-target-dependency-import-check"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "explicit-target-dependency-import-check"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "experimental-explicit-module-build"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "experimental-explicit-module-build"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "experimental-explicit-module-build"
+      },
+      {
+        "allValues": [
+          "native",
+          "xcode"
+        ],
+        "defaultValue": "native",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "build-system"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "build-system"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "build-system"
+      },
+      {
+        "abstract": "The Debug Information Format to use",
+        "allValues": [
+          "dwarf",
+          "codeview",
+          "none"
+        ],
+        "defaultValue": "dwarf",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "debug-info-format"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "debug-info-format"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "debug-info-format"
+      },
+      {
+        "abstract": "Disable/enable dead code stripping by the linker",
+        "defaultValue": "--enable-dead-strip",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "enable-dead-strip"
+          },
+          {
+            "kind": "long",
+            "name": "disable-dead-strip"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "enable-dead-strip"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "enable-dead-strip"
+      },
+      {
+        "abstract": "Disable adding $ORIGIN/@loader_path to the rpath by default",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "disable-local-rpath"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "disable-local-rpath"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "disable-local-rpath"
+      },
+      {
+        "abstract": "Show the version.",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "version"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "version"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "version"
+      },
+      {
+        "abstract": "Show help information.",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "help"
+          },
+          {
+            "kind": "short",
+            "name": "h"
+          },
+          {
+            "kind": "long",
+            "name": "help"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "help"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "help"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "build-path"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "build-path"
+        },
+        "shouldDisplay": false,
+        "parsingStrategy": "default",
+        "valueName": "build-path"
+      },
+      {
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "option",
+        "names": [
+          {
+            "kind": "long",
+            "name": "multiroot-data-file"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "multiroot-data-file"
+        },
+        "shouldDisplay": false,
+        "parsingStrategy": "default",
+        "valueName": "multiroot-data-file"
+      }
+    ],
+    "commandName": "package",
+    "subcommands": [
+      {
+        "abstract": "Delete build artifacts",
+        "arguments": [
+          {
+            "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "package-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "package-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "package-path"
+          },
+          {
+            "abstract": "Specify the shared cache directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "cache-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "cache-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "cache-path"
+          },
+          {
+            "abstract": "Specify the shared configuration directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "config-path"
+          },
+          {
+            "abstract": "Specify the shared security directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "security-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "security-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "security-path"
+          },
+          {
+            "abstract": "Specify a custom scratch directory path (default .build)",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "scratch-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "scratch-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "scratch-path"
+          },
+          {
+            "abstract": "Path to the directory containing installed Swift SDKs",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdks-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdks-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdks-path"
+          },
+          {
+            "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolset"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolset"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolset"
+          },
+          {
+            "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "pkg-config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "pkg-config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "pkg-config-path"
+          },
+          {
+            "abstract": "Use a shared cache when fetching dependencies",
+            "defaultValue": "--enable-dependency-cache",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dependency-cache"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dependency-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dependency-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dependency-cache"
+          },
+          {
+            "defaultValue": "--enable-build-manifest-caching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-build-manifest-caching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-build-manifest-caching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-build-manifest-caching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-build-manifest-caching"
+          },
+          {
+            "abstract": "Caching mode of Package.swift manifests (shared: shared cache, local: package's build directory, none: disabled)",
+            "defaultValue": "shared",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "manifest-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "manifest-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "manifest-cache"
+          },
+          {
+            "abstract": "Whether to use prebuilt swift-syntax libraries for macros",
+            "defaultValue": "--disable-experimental-prebuilts",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-experimental-prebuilts"
+              },
+              {
+                "kind": "long",
+                "name": "disable-experimental-prebuilts"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-experimental-prebuilts"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-experimental-prebuilts"
+          },
+          {
+            "abstract": "Increase verbosity to include informational output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "verbose"
+              },
+              {
+                "kind": "short",
+                "name": "v"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "verbose"
+          },
+          {
+            "abstract": "Increase verbosity to include debug output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "very-verbose"
+              },
+              {
+                "kind": "long",
+                "name": "vv"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "very-verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "very-verbose"
+          },
+          {
+            "abstract": "Decrease verbosity to only include error output.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "quiet"
+              },
+              {
+                "kind": "short",
+                "name": "q"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "quiet"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "quiet"
+          },
+          {
+            "abstract": "Disable using the sandbox when executing subprocesses",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-sandbox"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-sandbox"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-sandbox"
+          },
+          {
+            "abstract": "Use netrc file even in cases where other credential stores are preferred",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc"
+          },
+          {
+            "abstract": "Load credentials from a netrc file",
+            "defaultValue": "--enable-netrc",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-netrc"
+              },
+              {
+                "kind": "long",
+                "name": "disable-netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-netrc"
+          },
+          {
+            "abstract": "Specify the netrc file path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc-file"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc-file"
+          },
+          {
+            "abstract": "Search credentials in macOS keychain",
+            "defaultValue": "--enable-keychain",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-keychain"
+              },
+              {
+                "kind": "long",
+                "name": "disable-keychain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-keychain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-keychain"
+          },
+          {
+            "defaultValue": "strict",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-fingerprint-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-fingerprint-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-fingerprint-checking"
+          },
+          {
+            "defaultValue": "warn",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-signing-entity-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-signing-entity-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-signing-entity-checking"
+          },
+          {
+            "abstract": "Validate signature of a signed package release downloaded from registry",
+            "defaultValue": "--enable-signature-validation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-signature-validation"
+              },
+              {
+                "kind": "long",
+                "name": "disable-signature-validation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-signature-validation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-signature-validation"
+          },
+          {
+            "defaultValue": "--enable-prefetching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-prefetching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-prefetching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-prefetching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-prefetching"
+          },
+          {
+            "abstract": "Only use versions from the Package.resolved file and fail resolution if it is out-of-date",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "force-resolved-versions"
+              },
+              {
+                "kind": "long",
+                "name": "disable-automatic-resolution"
+              },
+              {
+                "kind": "long",
+                "name": "only-use-versions-from-resolved-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "force-resolved-versions"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "force-resolved-versions"
+          },
+          {
+            "abstract": "Skip updating dependencies from their remote during a resolution",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "skip-update"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "skip-update"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "skip-update"
+          },
+          {
+            "abstract": "disable source control to registry transformation",
+            "defaultValue": "--disable-scm-to-registry-transformation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-scm-to-registry-transformation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-scm-to-registry-transformation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-scm-to-registry-transformation"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use their registry identity when possible to help deduplicate across the two origins",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-registry-identity-for-scm"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-registry-identity-for-scm"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-registry-identity-for-scm"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use the registry to retrieve them instead of source control when possible",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "replace-scm-with-registry"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "replace-scm-with-registry"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "replace-scm-with-registry"
+          },
+          {
+            "abstract": "Default registry URL to use, instead of the registries.json configuration file",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "default-registry-url"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "default-registry-url"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "default-registry-url"
+          },
+          {
+            "abstract": "Build with configuration",
+            "allValues": [
+              "debug",
+              "release"
+            ],
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "configuration"
+              },
+              {
+                "kind": "short",
+                "name": "c"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "configuration"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "configuration"
+          },
+          {
+            "abstract": "Pass flag through to all C compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcc"
+          },
+          {
+            "abstract": "Pass flag through to all Swift compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xswiftc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xswiftc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xswiftc"
+          },
+          {
+            "abstract": "Pass flag through to all linker invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xlinker"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xlinker"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xlinker"
+          },
+          {
+            "abstract": "Pass flag through to all C++ compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcxx"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcxx"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcxx"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "triple"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "triple"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "triple"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sdk"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolchain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolchain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolchain"
+          },
+          {
+            "abstract": "Filter for selecting a specific Swift SDK to build with",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdk"
+          },
+          {
+            "abstract": "Turn on runtime checks for erroneous behavior, possible values: address, thread, undefined, scudo",
+            "allValues": [
+              "address",
+              "thread",
+              "undefined",
+              "scudo"
+            ],
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sanitize"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sanitize"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sanitize"
+          },
+          {
+            "abstract": "Enable or disable indexing-while-building feature",
+            "defaultValue": "--auto-index-store",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "auto-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "enable-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "disable-index-store"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "auto-index-store"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "auto-index-store"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-parseable-module-interfaces"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-parseable-module-interfaces"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-parseable-module-interfaces"
+          },
+          {
+            "abstract": "The number of jobs to spawn in parallel during the build process",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "jobs"
+              },
+              {
+                "kind": "short",
+                "name": "j"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "jobs"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "jobs"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-integrated-swift-driver"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-integrated-swift-driver"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-integrated-swift-driver"
+          },
+          {
+            "abstract": "A flag that indicates this build should check whether targets only import their explicitly-declared dependencies",
+            "allValues": [
+              "none",
+              "warn",
+              "error"
+            ],
+            "defaultValue": "none",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "explicit-target-dependency-import-check"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "explicit-target-dependency-import-check"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "explicit-target-dependency-import-check"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "experimental-explicit-module-build"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "experimental-explicit-module-build"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "experimental-explicit-module-build"
+          },
+          {
+            "allValues": [
+              "native",
+              "xcode"
+            ],
+            "defaultValue": "native",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-system"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-system"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "build-system"
+          },
+          {
+            "abstract": "The Debug Information Format to use",
+            "allValues": [
+              "dwarf",
+              "codeview",
+              "none"
+            ],
+            "defaultValue": "dwarf",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "debug-info-format"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "debug-info-format"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "debug-info-format"
+          },
+          {
+            "abstract": "Disable/enable dead code stripping by the linker",
+            "defaultValue": "--enable-dead-strip",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dead-strip"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dead-strip"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dead-strip"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dead-strip"
+          },
+          {
+            "abstract": "Disable adding $ORIGIN/@loader_path to the rpath by default",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-local-rpath"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-local-rpath"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-local-rpath"
+          },
+          {
+            "abstract": "Show the version.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "version"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "version"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "version"
+          },
+          {
+            "abstract": "Show help information.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "help"
+              },
+              {
+                "kind": "short",
+                "name": "h"
+              },
+              {
+                "kind": "long",
+                "name": "help"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "help"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "help"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-path"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "build-path"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "multiroot-data-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "multiroot-data-file"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "multiroot-data-file"
+          }
+        ],
+        "commandName": "clean",
+        "superCommands": [
+          "swift",
+          "package"
+        ]
+      },
+      {
+        "abstract": "Reset the complete cache/build directory",
+        "arguments": [
+          {
+            "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "package-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "package-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "package-path"
+          },
+          {
+            "abstract": "Specify the shared cache directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "cache-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "cache-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "cache-path"
+          },
+          {
+            "abstract": "Specify the shared configuration directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "config-path"
+          },
+          {
+            "abstract": "Specify the shared security directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "security-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "security-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "security-path"
+          },
+          {
+            "abstract": "Specify a custom scratch directory path (default .build)",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "scratch-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "scratch-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "scratch-path"
+          },
+          {
+            "abstract": "Path to the directory containing installed Swift SDKs",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdks-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdks-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdks-path"
+          },
+          {
+            "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolset"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolset"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolset"
+          },
+          {
+            "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "pkg-config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "pkg-config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "pkg-config-path"
+          },
+          {
+            "abstract": "Use a shared cache when fetching dependencies",
+            "defaultValue": "--enable-dependency-cache",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dependency-cache"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dependency-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dependency-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dependency-cache"
+          },
+          {
+            "defaultValue": "--enable-build-manifest-caching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-build-manifest-caching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-build-manifest-caching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-build-manifest-caching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-build-manifest-caching"
+          },
+          {
+            "abstract": "Caching mode of Package.swift manifests (shared: shared cache, local: package's build directory, none: disabled)",
+            "defaultValue": "shared",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "manifest-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "manifest-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "manifest-cache"
+          },
+          {
+            "abstract": "Whether to use prebuilt swift-syntax libraries for macros",
+            "defaultValue": "--disable-experimental-prebuilts",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-experimental-prebuilts"
+              },
+              {
+                "kind": "long",
+                "name": "disable-experimental-prebuilts"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-experimental-prebuilts"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-experimental-prebuilts"
+          },
+          {
+            "abstract": "Increase verbosity to include informational output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "verbose"
+              },
+              {
+                "kind": "short",
+                "name": "v"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "verbose"
+          },
+          {
+            "abstract": "Increase verbosity to include debug output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "very-verbose"
+              },
+              {
+                "kind": "long",
+                "name": "vv"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "very-verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "very-verbose"
+          },
+          {
+            "abstract": "Decrease verbosity to only include error output.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "quiet"
+              },
+              {
+                "kind": "short",
+                "name": "q"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "quiet"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "quiet"
+          },
+          {
+            "abstract": "Disable using the sandbox when executing subprocesses",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-sandbox"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-sandbox"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-sandbox"
+          },
+          {
+            "abstract": "Use netrc file even in cases where other credential stores are preferred",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc"
+          },
+          {
+            "abstract": "Load credentials from a netrc file",
+            "defaultValue": "--enable-netrc",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-netrc"
+              },
+              {
+                "kind": "long",
+                "name": "disable-netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-netrc"
+          },
+          {
+            "abstract": "Specify the netrc file path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc-file"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc-file"
+          },
+          {
+            "abstract": "Search credentials in macOS keychain",
+            "defaultValue": "--enable-keychain",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-keychain"
+              },
+              {
+                "kind": "long",
+                "name": "disable-keychain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-keychain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-keychain"
+          },
+          {
+            "defaultValue": "strict",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-fingerprint-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-fingerprint-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-fingerprint-checking"
+          },
+          {
+            "defaultValue": "warn",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-signing-entity-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-signing-entity-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-signing-entity-checking"
+          },
+          {
+            "abstract": "Validate signature of a signed package release downloaded from registry",
+            "defaultValue": "--enable-signature-validation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-signature-validation"
+              },
+              {
+                "kind": "long",
+                "name": "disable-signature-validation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-signature-validation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-signature-validation"
+          },
+          {
+            "defaultValue": "--enable-prefetching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-prefetching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-prefetching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-prefetching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-prefetching"
+          },
+          {
+            "abstract": "Only use versions from the Package.resolved file and fail resolution if it is out-of-date",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "force-resolved-versions"
+              },
+              {
+                "kind": "long",
+                "name": "disable-automatic-resolution"
+              },
+              {
+                "kind": "long",
+                "name": "only-use-versions-from-resolved-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "force-resolved-versions"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "force-resolved-versions"
+          },
+          {
+            "abstract": "Skip updating dependencies from their remote during a resolution",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "skip-update"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "skip-update"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "skip-update"
+          },
+          {
+            "abstract": "disable source control to registry transformation",
+            "defaultValue": "--disable-scm-to-registry-transformation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-scm-to-registry-transformation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-scm-to-registry-transformation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-scm-to-registry-transformation"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use their registry identity when possible to help deduplicate across the two origins",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-registry-identity-for-scm"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-registry-identity-for-scm"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-registry-identity-for-scm"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use the registry to retrieve them instead of source control when possible",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "replace-scm-with-registry"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "replace-scm-with-registry"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "replace-scm-with-registry"
+          },
+          {
+            "abstract": "Default registry URL to use, instead of the registries.json configuration file",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "default-registry-url"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "default-registry-url"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "default-registry-url"
+          },
+          {
+            "abstract": "Build with configuration",
+            "allValues": [
+              "debug",
+              "release"
+            ],
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "configuration"
+              },
+              {
+                "kind": "short",
+                "name": "c"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "configuration"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "configuration"
+          },
+          {
+            "abstract": "Pass flag through to all C compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcc"
+          },
+          {
+            "abstract": "Pass flag through to all Swift compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xswiftc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xswiftc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xswiftc"
+          },
+          {
+            "abstract": "Pass flag through to all linker invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xlinker"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xlinker"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xlinker"
+          },
+          {
+            "abstract": "Pass flag through to all C++ compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcxx"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcxx"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcxx"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "triple"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "triple"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "triple"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sdk"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolchain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolchain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolchain"
+          },
+          {
+            "abstract": "Filter for selecting a specific Swift SDK to build with",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdk"
+          },
+          {
+            "abstract": "Turn on runtime checks for erroneous behavior, possible values: address, thread, undefined, scudo",
+            "allValues": [
+              "address",
+              "thread",
+              "undefined",
+              "scudo"
+            ],
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sanitize"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sanitize"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sanitize"
+          },
+          {
+            "abstract": "Enable or disable indexing-while-building feature",
+            "defaultValue": "--auto-index-store",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "auto-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "enable-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "disable-index-store"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "auto-index-store"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "auto-index-store"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-parseable-module-interfaces"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-parseable-module-interfaces"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-parseable-module-interfaces"
+          },
+          {
+            "abstract": "The number of jobs to spawn in parallel during the build process",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "jobs"
+              },
+              {
+                "kind": "short",
+                "name": "j"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "jobs"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "jobs"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-integrated-swift-driver"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-integrated-swift-driver"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-integrated-swift-driver"
+          },
+          {
+            "abstract": "A flag that indicates this build should check whether targets only import their explicitly-declared dependencies",
+            "allValues": [
+              "none",
+              "warn",
+              "error"
+            ],
+            "defaultValue": "none",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "explicit-target-dependency-import-check"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "explicit-target-dependency-import-check"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "explicit-target-dependency-import-check"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "experimental-explicit-module-build"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "experimental-explicit-module-build"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "experimental-explicit-module-build"
+          },
+          {
+            "allValues": [
+              "native",
+              "xcode"
+            ],
+            "defaultValue": "native",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-system"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-system"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "build-system"
+          },
+          {
+            "abstract": "The Debug Information Format to use",
+            "allValues": [
+              "dwarf",
+              "codeview",
+              "none"
+            ],
+            "defaultValue": "dwarf",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "debug-info-format"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "debug-info-format"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "debug-info-format"
+          },
+          {
+            "abstract": "Disable/enable dead code stripping by the linker",
+            "defaultValue": "--enable-dead-strip",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dead-strip"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dead-strip"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dead-strip"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dead-strip"
+          },
+          {
+            "abstract": "Disable adding $ORIGIN/@loader_path to the rpath by default",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-local-rpath"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-local-rpath"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-local-rpath"
+          },
+          {
+            "abstract": "Show the version.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "version"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "version"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "version"
+          },
+          {
+            "abstract": "Show help information.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "help"
+              },
+              {
+                "kind": "short",
+                "name": "h"
+              },
+              {
+                "kind": "long",
+                "name": "help"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "help"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "help"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-path"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "build-path"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "multiroot-data-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "multiroot-data-file"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "multiroot-data-file"
+          }
+        ],
+        "commandName": "reset",
+        "superCommands": [
+          "swift",
+          "package"
+        ]
+      },
+      {
+        "abstract": "Initialize a new package",
+        "arguments": [
+          {
+            "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "package-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "package-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "package-path"
+          },
+          {
+            "abstract": "Specify the shared cache directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "cache-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "cache-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "cache-path"
+          },
+          {
+            "abstract": "Specify the shared configuration directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "config-path"
+          },
+          {
+            "abstract": "Specify the shared security directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "security-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "security-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "security-path"
+          },
+          {
+            "abstract": "Specify a custom scratch directory path (default .build)",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "scratch-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "scratch-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "scratch-path"
+          },
+          {
+            "abstract": "Path to the directory containing installed Swift SDKs",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdks-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdks-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdks-path"
+          },
+          {
+            "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolset"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolset"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolset"
+          },
+          {
+            "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "pkg-config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "pkg-config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "pkg-config-path"
+          },
+          {
+            "abstract": "Use a shared cache when fetching dependencies",
+            "defaultValue": "--enable-dependency-cache",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dependency-cache"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dependency-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dependency-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dependency-cache"
+          },
+          {
+            "defaultValue": "--enable-build-manifest-caching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-build-manifest-caching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-build-manifest-caching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-build-manifest-caching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-build-manifest-caching"
+          },
+          {
+            "abstract": "Caching mode of Package.swift manifests (shared: shared cache, local: package's build directory, none: disabled)",
+            "defaultValue": "shared",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "manifest-cache"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "manifest-cache"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "manifest-cache"
+          },
+          {
+            "abstract": "Whether to use prebuilt swift-syntax libraries for macros",
+            "defaultValue": "--disable-experimental-prebuilts",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-experimental-prebuilts"
+              },
+              {
+                "kind": "long",
+                "name": "disable-experimental-prebuilts"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-experimental-prebuilts"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-experimental-prebuilts"
+          },
+          {
+            "abstract": "Increase verbosity to include informational output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "verbose"
+              },
+              {
+                "kind": "short",
+                "name": "v"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "verbose"
+          },
+          {
+            "abstract": "Increase verbosity to include debug output",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "very-verbose"
+              },
+              {
+                "kind": "long",
+                "name": "vv"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "very-verbose"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "very-verbose"
+          },
+          {
+            "abstract": "Decrease verbosity to only include error output.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "quiet"
+              },
+              {
+                "kind": "short",
+                "name": "q"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "quiet"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "quiet"
+          },
+          {
+            "abstract": "Disable using the sandbox when executing subprocesses",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-sandbox"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-sandbox"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-sandbox"
+          },
+          {
+            "abstract": "Use netrc file even in cases where other credential stores are preferred",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc"
+          },
+          {
+            "abstract": "Load credentials from a netrc file",
+            "defaultValue": "--enable-netrc",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-netrc"
+              },
+              {
+                "kind": "long",
+                "name": "disable-netrc"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-netrc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-netrc"
+          },
+          {
+            "abstract": "Specify the netrc file path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "netrc-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "netrc-file"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "netrc-file"
+          },
+          {
+            "abstract": "Search credentials in macOS keychain",
+            "defaultValue": "--enable-keychain",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-keychain"
+              },
+              {
+                "kind": "long",
+                "name": "disable-keychain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-keychain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-keychain"
+          },
+          {
+            "defaultValue": "strict",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-fingerprint-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-fingerprint-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-fingerprint-checking"
+          },
+          {
+            "defaultValue": "warn",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "resolver-signing-entity-checking"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "resolver-signing-entity-checking"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "resolver-signing-entity-checking"
+          },
+          {
+            "abstract": "Validate signature of a signed package release downloaded from registry",
+            "defaultValue": "--enable-signature-validation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-signature-validation"
+              },
+              {
+                "kind": "long",
+                "name": "disable-signature-validation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-signature-validation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-signature-validation"
+          },
+          {
+            "defaultValue": "--enable-prefetching",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-prefetching"
+              },
+              {
+                "kind": "long",
+                "name": "disable-prefetching"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-prefetching"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-prefetching"
+          },
+          {
+            "abstract": "Only use versions from the Package.resolved file and fail resolution if it is out-of-date",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "force-resolved-versions"
+              },
+              {
+                "kind": "long",
+                "name": "disable-automatic-resolution"
+              },
+              {
+                "kind": "long",
+                "name": "only-use-versions-from-resolved-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "force-resolved-versions"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "force-resolved-versions"
+          },
+          {
+            "abstract": "Skip updating dependencies from their remote during a resolution",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "skip-update"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "skip-update"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "skip-update"
+          },
+          {
+            "abstract": "disable source control to registry transformation",
+            "defaultValue": "--disable-scm-to-registry-transformation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-scm-to-registry-transformation"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-scm-to-registry-transformation"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-scm-to-registry-transformation"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use their registry identity when possible to help deduplicate across the two origins",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-registry-identity-for-scm"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-registry-identity-for-scm"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-registry-identity-for-scm"
+          },
+          {
+            "abstract": "look up source control dependencies in the registry and use the registry to retrieve them instead of source control when possible",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "replace-scm-with-registry"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "replace-scm-with-registry"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "replace-scm-with-registry"
+          },
+          {
+            "abstract": "Default registry URL to use, instead of the registries.json configuration file",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "default-registry-url"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "default-registry-url"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "default-registry-url"
+          },
+          {
+            "abstract": "Build with configuration",
+            "allValues": [
+              "debug",
+              "release"
+            ],
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "configuration"
+              },
+              {
+                "kind": "short",
+                "name": "c"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "configuration"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "configuration"
+          },
+          {
+            "abstract": "Pass flag through to all C compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcc"
+          },
+          {
+            "abstract": "Pass flag through to all Swift compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xswiftc"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xswiftc"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xswiftc"
+          },
+          {
+            "abstract": "Pass flag through to all linker invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xlinker"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xlinker"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xlinker"
+          },
+          {
+            "abstract": "Pass flag through to all C++ compiler invocations",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "Xcxx"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "Xcxx"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "Xcxx"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "triple"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "triple"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "triple"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sdk"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolchain"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolchain"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolchain"
+          },
+          {
+            "abstract": "Filter for selecting a specific Swift SDK to build with",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdk"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdk"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdk"
+          },
+          {
+            "abstract": "Turn on runtime checks for erroneous behavior, possible values: address, thread, undefined, scudo",
+            "allValues": [
+              "address",
+              "thread",
+              "undefined",
+              "scudo"
+            ],
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "sanitize"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "sanitize"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sanitize"
+          },
+          {
+            "abstract": "Enable or disable indexing-while-building feature",
+            "defaultValue": "--auto-index-store",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "auto-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "enable-index-store"
+              },
+              {
+                "kind": "long",
+                "name": "disable-index-store"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "auto-index-store"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "auto-index-store"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-parseable-module-interfaces"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-parseable-module-interfaces"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-parseable-module-interfaces"
+          },
+          {
+            "abstract": "The number of jobs to spawn in parallel during the build process",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "jobs"
+              },
+              {
+                "kind": "short",
+                "name": "j"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "jobs"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "jobs"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "use-integrated-swift-driver"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "use-integrated-swift-driver"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "use-integrated-swift-driver"
+          },
+          {
+            "abstract": "A flag that indicates this build should check whether targets only import their explicitly-declared dependencies",
+            "allValues": [
+              "none",
+              "warn",
+              "error"
+            ],
+            "defaultValue": "none",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "explicit-target-dependency-import-check"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "explicit-target-dependency-import-check"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "explicit-target-dependency-import-check"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "experimental-explicit-module-build"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "experimental-explicit-module-build"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "experimental-explicit-module-build"
+          },
+          {
+            "allValues": [
+              "native",
+              "xcode"
+            ],
+            "defaultValue": "native",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-system"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-system"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "build-system"
+          },
+          {
+            "abstract": "The Debug Information Format to use",
+            "allValues": [
+              "dwarf",
+              "codeview",
+              "none"
+            ],
+            "defaultValue": "dwarf",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "debug-info-format"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "debug-info-format"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "debug-info-format"
+          },
+          {
+            "abstract": "Disable/enable dead code stripping by the linker",
+            "defaultValue": "--enable-dead-strip",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-dead-strip"
+              },
+              {
+                "kind": "long",
+                "name": "disable-dead-strip"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-dead-strip"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-dead-strip"
+          },
+          {
+            "abstract": "Disable adding $ORIGIN/@loader_path to the rpath by default",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "disable-local-rpath"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "disable-local-rpath"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "disable-local-rpath"
+          },
+          {
+            "abstract": "Package type:",
+            "defaultValue": "library",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "type"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "type"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "type"
+          },
+          {
+            "abstract": "Enable support for XCTest",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-xctest"
+              },
+              {
+                "kind": "long",
+                "name": "disable-xctest"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-xctest"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-xctest"
+          },
+          {
+            "abstract": "Enable support for Swift Testing",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "enable-swift-testing"
+              },
+              {
+                "kind": "long",
+                "name": "disable-swift-testing"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "enable-swift-testing"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "enable-swift-testing"
+          },
+          {
+            "abstract": "Provide custom package name",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "name"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "name"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "name"
+          },
+          {
+            "abstract": "Show the version.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "version"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "version"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "version"
+          },
+          {
+            "abstract": "Show help information.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "help"
+              },
+              {
+                "kind": "short",
+                "name": "h"
+              },
+              {
+                "kind": "long",
+                "name": "help"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "help"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "help"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-path"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "build-path"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "multiroot-data-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "multiroot-data-file"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "multiroot-data-file"
+          }
+        ],
+        "commandName": "init",
+        "superCommands": [
+          "swift",
+          "package"
+        ]
+      }
+    ]
+  }
+}

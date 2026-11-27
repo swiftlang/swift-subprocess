@@ -1,0 +1,7 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "swift",
+    "abstract": "Swift compiler"
+  }
+}

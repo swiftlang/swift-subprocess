@@ -1,0 +1,11 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "echo",
+    "abstract": "Writes its arguments to standard output.",
+    "arguments": [
+      { "kind": "flag", "valueName": "noNewline", "names": [{ "kind": "short", "name": "n" }] },
+      { "kind": "positional", "valueName": "text", "isOptional": true, "isRepeating": true }
+    ]
+  }
+}

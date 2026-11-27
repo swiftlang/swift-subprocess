@@ -1,0 +1,15 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "spellings",
+    "abstract": "Exercises value types and option spellings.",
+    "arguments": [
+      { "kind": "option", "valueName": "jobs", "names": [{ "kind": "short", "name": "j" }] },
+      { "kind": "option", "valueName": "ratio", "names": [{ "kind": "long", "name": "ratio" }] },
+      { "kind": "option", "valueName": "strict", "names": [{ "kind": "long", "name": "strict" }] },
+      { "kind": "option", "valueName": "output", "names": [{ "kind": "long", "name": "output" }] },
+      { "kind": "option", "valueName": "include_dir", "names": [{ "kind": "short", "name": "I" }] },
+      { "kind": "positional", "valueName": "count", "isOptional": true }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "declareNamespace": false,
+  "include": ["Stress/*.json"]
+}

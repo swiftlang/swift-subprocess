@@ -2,3 +2,11 @@ Package.swift
 Package@swift-6.0.swift
 LICENSE
 .swift-version
+Tests/TypedCommandGeneratorTests/Fixtures/*.json
+Tests/GeneratedCommandsTests/Generated/*.swift
+Examples/TypedCommands/Package.swift
+Examples/TypedCommands/Sources/Demo/Commands/*.json
+Examples/TypedCommands/Sources/Demo/Other/*.json
+Examples/TypedCommands/Sources/Demo/subprocess-commands.json
+Tests/GeneratedCommandsTests/Stress/*.json
+Tests/GeneratedCommandsTests/subprocess-commands.json
