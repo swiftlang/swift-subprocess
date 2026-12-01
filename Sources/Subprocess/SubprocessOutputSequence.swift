@@ -272,6 +272,8 @@ extension SubprocessOutputSequence {
             private var underlyingBuffer: [Encoding.CodeUnit]
             private var underlyingBufferIndex: Array<Encoding.CodeUnit>.Index
             private var leftover: Encoding.CodeUnit?
+            // Bytes of a code unit that a read split; the rest arrives in the next buffer.
+            private var partialCodeUnitBytes: [UInt8]
             private var eofReached: Bool
             private let bufferingPolicy: BufferingPolicy
             private let separator: Separator
@@ -287,6 +289,7 @@ extension SubprocessOutputSequence {
                 self.underlyingBuffer = []
                 self.underlyingBufferIndex = self.underlyingBuffer.startIndex
                 self.leftover = nil
+                self.partialCodeUnitBytes = []
                 self.eofReached = false
                 self.bufferingPolicy = bufferingPolicy
                 self.separator = separator
@@ -318,21 +321,45 @@ extension SubprocessOutputSequence {
             public mutating func next(isolation actor: isolated (any Actor)?) async throws -> String? {
 
                 func loadBuffer() async throws -> [Encoding.CodeUnit]? {
-                    guard !self.eofReached else {
-                        return nil
-                    }
-
-                    guard let buffer = try await self.source.next(isolation: actor) else {
-                        self.eofReached = true
-                        return nil
-                    }
-                    // Cast data to CodeUnit type
-                    let result = buffer.withUnsafeBytes { ptr in
-                        return ptr.withMemoryRebound(to: Encoding.CodeUnit.self) { codeUnitPtr in
-                            return Array(codeUnitPtr)
+                    let codeUnitSize = MemoryLayout<Encoding.CodeUnit>.size
+                    while !self.eofReached {
+                        guard let buffer = try await self.source.next(isolation: actor) else {
+                            self.eofReached = true
+                            guard self.partialCodeUnitBytes.isEmpty else {
+                                // The output ended partway through a code unit.
+                                self.partialCodeUnitBytes = []
+                                return Array(Encoding.encodedReplacementCharacter)
+                            }
+                            return nil
+                        }
+                        if codeUnitSize == 1 && self.partialCodeUnitBytes.isEmpty {
+                            let result = buffer.withUnsafeBytes { ptr in
+                                ptr.map { Encoding.CodeUnit($0) }
+                            }
+                            if !result.isEmpty {
+                                return result
+                            }
+                            continue
+                        }
+                        // A read can end partway through a multi-byte code unit, so carry
+                        // those bytes over, and copy rather than rebind in case of misalignment.
+                        var bytes = self.partialCodeUnitBytes
+                        buffer.withUnsafeBytes { bytes.append(contentsOf: $0) }
+                        let count = bytes.count / codeUnitSize
+                        self.partialCodeUnitBytes = Array(bytes[(count * codeUnitSize)...])
+                        guard count > 0 else {
+                            continue
+                        }
+                        return Array(unsafeUninitializedCapacity: count) { codeUnits, initializedCount in
+                            bytes.withUnsafeBytes { source in
+                                UnsafeMutableRawBufferPointer(codeUnits).copyMemory(
+                                    from: UnsafeRawBufferPointer(rebasing: source[..<(count * codeUnitSize)])
+                                )
+                            }
+                            initializedCount = count
                         }
                     }
-                    return result.isEmpty ? nil : result
+                    return nil
                 }
 
                 func yield() -> String? {

@@ -3751,6 +3751,42 @@ extension SubprocessIntegrationTests {
         }
     }
 
+    @Test func testStringSequenceUTF16CodeUnitSplitAcrossReads() async throws {
+        // "hi\nx" in UTF-16LE, then one stray byte. A pause makes the first read end
+        // partway through the "i" code unit.
+        #if os(Windows)
+        let setup = TestSetup(
+            executable: .name("powershell.exe"),
+            arguments: [
+                "-NoProfile",
+                "-Command",
+                """
+                $out = [Console]::OpenStandardOutput();
+                [byte[]]$first = @(0x68, 0x00, 0x69);
+                $out.Write($first, 0, $first.Length); $out.Flush();
+                Start-Sleep -Milliseconds 300;
+                [byte[]]$rest = @(0x00, 0x0A, 0x00, 0x78, 0x00, 0x79);
+                $out.Write($rest, 0, $rest.Length); $out.Flush()
+                """,
+            ]
+        )
+        #else
+        let setup = TestSetup(
+            executable: .path("/bin/sh"),
+            arguments: [
+                "-c", "printf 'h\\000i'; sleep 0.3; printf '\\000\\n\\000x\\000y'",
+            ]
+        )
+        #endif
+        _ = try await _run(setup, input: .none, output: .sequence, error: .discarded) { execution in
+            var output: [String] = []
+            for try await line in execution.standardOutput.strings(as: UTF16.self) {
+                output.append(line)
+            }
+            #expect(output == ["hi", "x\u{FFFD}"])
+        }
+    }
+
     @Test func testStringSequenceLineBreaksPreservesMultiByteCharacters() async throws {
         // These multi-byte characters shares the same prefix as newLine and paragraphSeparator
         // "100°C\n32—x\n€5"
