@@ -3751,6 +3751,64 @@ extension SubprocessIntegrationTests {
         }
     }
 
+    @Test(
+        arguments: [
+            ("hello\nhi\n", [], ["hello", "hi"]),
+            ("hello\r\nhi", [], ["hello", "hi"]),
+            ("hello::hi", [":", ":"], ["hello", "hi"]),
+            ("hello", [":", ":"], ["hello"]),
+        ] as [(String, [Unicode.Scalar], [String])]
+    )
+    func testStringSequenceMaxLineLengthAllowsLinesAtTheLimit(
+        text: String,
+        separator: [Unicode.Scalar],
+        expected: [String]
+    ) async throws {
+        _ = try await _run(Self.printing(text), input: .none, output: .sequence, error: .discarded) { execution in
+            var output: [String] = []
+            for try await line in execution.standardOutput.strings(
+                separatedBy: separator.isEmpty ? .lineBreaks : .unicodeScalarSequence(separator),
+                bufferingPolicy: .maxLineLength(5)
+            ) {
+                output.append(line)
+            }
+            #expect(output == expected)
+        }
+    }
+
+    @Test(
+        arguments: [
+            ("hello!\n", []),
+            ("hello!::", [":", ":"]),
+            ("hello!:", [":", ":"]),
+        ] as [(String, [Unicode.Scalar])]
+    )
+    func testStringSequenceMaxLineLengthRejectsLongerLines(
+        text: String,
+        separator: [Unicode.Scalar]
+    ) async throws {
+        await #expect(throws: SubprocessError.outputLimitExceeded(limit: 5)) {
+            _ = try await _run(Self.printing(text), input: .none, output: .sequence, error: .discarded) { execution in
+                for try await _ in execution.standardOutput.strings(
+                    separatedBy: separator.isEmpty ? .lineBreaks : .unicodeScalarSequence(separator),
+                    bufferingPolicy: .maxLineLength(5)
+                ) {}
+            }
+        }
+    }
+
+    private static func printing(_ text: String) -> TestSetup {
+        #if os(Windows)
+        let escaped = text.replacingOccurrences(of: "\r", with: "`r").replacingOccurrences(of: "\n", with: "`n")
+        return TestSetup(
+            executable: .name("powershell.exe"),
+            arguments: ["-NoProfile", "-Command", "[Console]::Write(\"\(escaped)\")"]
+        )
+        #else
+        return TestSetup(executable: .path("/bin/sh"), arguments: ["-c", "printf '%s' \"$1\"", "sh", text])
+        #endif
+    }
+
     @Test func testStringSequenceLineBreaksPreservesMultiByteCharacters() async throws {
         // These multi-byte characters shares the same prefix as newLine and paragraphSeparator
         // "100°C\n32—x\n€5"

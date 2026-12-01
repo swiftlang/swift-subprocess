@@ -358,6 +358,22 @@ extension SubprocessOutputSequence {
                     return result
                 }
 
+                let maxLength: Int?
+                if case .maxLineLength(let limit) = self.bufferingPolicy {
+                    maxLength = limit
+                } else {
+                    maxLength = nil
+                }
+
+                // A line may hold `maxLength` code units. A custom separator also stays in the
+                // buffer until it's matched and removed, so leave room for it.
+                func append(_ codeUnit: Encoding.CodeUnit) throws {
+                    if let maxLength, buffer.count >= maxLength + self.separatorCodeUnits.count {
+                        throw SubprocessError.outputLimitExceeded(limit: maxLength)
+                    }
+                    buffer.append(codeUnit)
+                }
+
                 func nextCodeUnit() async throws -> Encoding.CodeUnit? {
                     defer { leftover = nil }
                     if let leftover = leftover {
@@ -409,11 +425,6 @@ extension SubprocessOutputSequence {
                 }
 
                 while let first = try await nextCodeUnit() {
-                    // Throw if we exceed max line length
-                    if case .maxLineLength(let maxLength) = self.bufferingPolicy, buffer.count >= maxLength {
-                        throw SubprocessError.outputLimitExceeded(limit: maxLength)
-                    }
-
                     switch self.separator.storage {
                     case .lineBreaks:
                         switch first {
@@ -431,13 +442,13 @@ extension SubprocessOutputSequence {
                         case newLine1 where Encoding.CodeUnit.self is UInt8.Type: // this may be used to compose other UTF8 characters
                             guard let next = try await nextFromSource() else {
                                 // technically invalid UTF8 but it should be repaired to "\u{FFFD}"
-                                buffer.append(first)
+                                try append(first)
                                 return yield()
                             }
                             guard next == newLine2 else {
                                 // This character is not a valid newLine. Treat it as normal character
-                                buffer.append(first)
-                                buffer.append(next)
+                                try append(first)
+                                try append(next)
                                 continue
                             }
                             return yield()
@@ -446,38 +457,38 @@ extension SubprocessOutputSequence {
                             // Try to read: 80 [A8 | A9].
                             // If we can't, then we put the byte in the buffer for error correction
                             guard let next = try await nextFromSource() else {
-                                buffer.append(first)
+                                try append(first)
                                 return yield()
                             }
                             guard next == lineSeparator2 || next == paragraphSeparator2 else {
                                 // Invalid lineSeparator. Treat it as normal charcter.
-                                buffer.append(first)
-                                buffer.append(next)
+                                try append(first)
+                                try append(next)
                                 continue
                             }
                             guard let fin = try await nextFromSource() else {
                                 // Invalid lineSeparator. Treat it as normal charcter.
-                                buffer.append(first)
-                                buffer.append(next)
+                                try append(first)
+                                try append(next)
                                 return yield()
                             }
                             guard fin == lineSeparator3 || fin == paragraphSeparator3 else {
                                 // Invalid lineSeparator. Treat it as normal charcter.
-                                buffer.append(first)
-                                buffer.append(next)
-                                buffer.append(fin)
+                                try append(first)
+                                try append(next)
+                                try append(fin)
                                 continue
                             }
                             return yield()
                         case lineFeed..<carriageReturn, newLine1, lineSeparator1, paragraphSeparator1:
                             return yield()
                         default:
-                            buffer.append(first)
+                            try append(first)
                             continue
                         }
                     case .unicodeScalarSequence:
                         // Suffix match against the precomputed separator code units
-                        buffer.append(first)
+                        try append(first)
                         guard buffer.count >= self.separatorCodeUnits.count else {
                             continue
                         }
@@ -491,6 +502,10 @@ extension SubprocessOutputSequence {
                     }
                 }
 
+                // A final line without a separator can't hold a partial separator.
+                if let maxLength, buffer.count > maxLength {
+                    throw SubprocessError.outputLimitExceeded(limit: maxLength)
+                }
                 // Don't emit an empty newline when there is no more content (e.g. end of file)
                 if !buffer.isEmpty {
                     return yield()
