@@ -50,7 +50,7 @@ struct SwiftToolTests {
         let build = Commands.swift().build(.scratchPath("/tmp/scratch"), .packagePath("/work/pkg"))
         #expect(
             build.configuration().arguments
-                == ["build", "--scratch-path", "/tmp/scratch", "--package-path", "/work/pkg"]
+                == ["build", "--scratch-path", "/tmp/scratch", "--package-path", platformPath("/work/pkg")]
         )
     }
 

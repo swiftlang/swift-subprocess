@@ -65,7 +65,9 @@ struct EmitterGoldenTests {
             try generated.write(to: goldenURL, atomically: true, encoding: .utf8)
         }
 
+        // A Windows checkout may convert the golden's line endings to CRLF; the generator always writes LF.
         let golden = try String(contentsOf: goldenURL, encoding: .utf8)
+            .replacingOccurrences(of: "\r\n", with: "\n")
         #expect(generated == golden, "Generated source for \(name) differs from \(goldenURL.path)")
     }
 }

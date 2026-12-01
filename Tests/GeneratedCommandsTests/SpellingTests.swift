@@ -38,6 +38,6 @@ struct SpellingTests {
 
     @Test func theJoinedStyleAppendsTheValueDirectly() {
         let command = Commands.spellings(.includeDir("/usr/include"))
-        #expect(command.configuration().arguments == ["-I/usr/include"])
+        #expect(command.configuration().arguments == ["-I" + platformPath("/usr/include")])
     }
 }

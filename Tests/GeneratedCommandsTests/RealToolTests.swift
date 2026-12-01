@@ -26,7 +26,7 @@ struct RealToolTests {
             .create(.archive("out.tar"), .compressed, .verbose, files: ["a", "b"])
         #expect(
             command.configuration().arguments
-                == ["-C", "/tmp/work", "--create", "--file", "out.tar", "-z", "-v", "a", "b"]
+                == ["-C", platformPath("/tmp/work"), "--create", "--file", "out.tar", "-z", "-v", "a", "b"]
         )
     }
 
@@ -48,7 +48,7 @@ struct RealToolTests {
         let command = Commands.git(.workingDir("/repo")).commit(.allowEmpty, .message("initial"))
         #expect(
             command.configuration().arguments
-                == ["-C", "/repo", "commit", "--allow-empty", "--message", "initial"]
+                == ["-C", platformPath("/repo"), "commit", "--allow-empty", "--message", "initial"]
         )
     }
 
