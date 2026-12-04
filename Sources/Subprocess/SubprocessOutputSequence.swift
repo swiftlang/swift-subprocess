@@ -332,14 +332,19 @@ extension SubprocessOutputSequence {
                             }
                             return nil
                         }
-                        if codeUnitSize == 1 && self.partialCodeUnitBytes.isEmpty {
-                            let result = buffer.withUnsafeBytes { ptr in
-                                ptr.map { Encoding.CodeUnit($0) }
+                        if self.partialCodeUnitBytes.isEmpty && buffer.count % codeUnitSize == 0 {
+                            // The common case, and always the case for UTF-8: copy the
+                            // whole buffer in one go.
+                            let count = buffer.count / codeUnitSize
+                            guard count > 0 else {
+                                continue
                             }
-                            if !result.isEmpty {
-                                return result
+                            return Array(unsafeUninitializedCapacity: count) { codeUnits, initializedCount in
+                                buffer.withUnsafeBytes { source in
+                                    UnsafeMutableRawBufferPointer(codeUnits).copyMemory(from: source)
+                                }
+                                initializedCount = count
                             }
-                            continue
                         }
                         // A read can end partway through a multi-byte code unit, so carry
                         // those bytes over, and copy rather than rebind in case of misalignment.
