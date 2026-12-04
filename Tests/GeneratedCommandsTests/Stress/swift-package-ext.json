@@ -1,0 +1,8 @@
+{
+  "arguments": [
+    {
+      "path": "init.package-path",
+      "type": "file"
+    }
+  ]
+}
