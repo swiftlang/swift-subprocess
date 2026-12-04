@@ -114,33 +114,23 @@ extension SubprocessLinuxTests {
             // holds this process's inherited descriptors, including the exit
             // test's back channel, so kill the children before exiting or the
             // parent would wait for that pipe to close forever.
-            var watchdog = pthread_t()
-            try #require(
-                pthread_create(
-                    &watchdog, nil,
-                    { _ in
-                        sleep(60)
-                        killChildProcesses()
-                        _exit(2)
-                    }, nil) == 0
-            )
+            _ = try pthread_create {
+                sleep(60)
+                killChildProcesses()
+                _exit(2)
+            }
 
             // Another thread that keeps spawning children with posix_spawn(),
             // as Foundation's Process does.
-            var spawner = pthread_t()
-            try #require(
-                pthread_create(
-                    &spawner, nil,
-                    { _ in
-                        var argv: [UnsafeMutablePointer<CChar>?] = [strdup("/bin/true"), nil]
-                        while true {
-                            var pid = pid_t()
-                            if posix_spawn(&pid, "/bin/true", nil, nil, &argv, environ) == 0 {
-                                _ = waitpid(pid, nil, 0)
-                            }
-                        }
-                    }, nil) == 0
-            )
+            _ = try pthread_create {
+                var argv: [UnsafeMutablePointer<CChar>?] = [strdup("/bin/true"), nil]
+                while true {
+                    var pid = pid_t()
+                    if posix_spawn(&pid, "/bin/true", nil, nil, &argv, environ) == 0 {
+                        _ = waitpid(pid, nil, 0)
+                    }
+                }
+            }
 
             // `createSession` with `processGroupID` can't be expressed with
             // posix_spawn, so these spawns take the clone3 fallback path.
@@ -269,31 +259,36 @@ private func countOpenProcessDescriptors() -> Int {
     return count
 }
 
-/// Sends `SIGKILL` to every child of the current process, as listed in each
-/// thread's `/proc/self/task/<tid>/children`.
+/// Sends `SIGKILL` to every child of the current process.
+///
+/// Finds them by the parent PID in each `/proc/<pid>/stat`, which every
+/// kernel provides, unlike `/proc/<pid>/task/<tid>/children`, which needs
+/// `CONFIG_PROC_CHILDREN`.
 private func killChildProcesses() {
-    guard let dir = opendir("/proc/self/task") else { return }
+    guard let dir = opendir("/proc") else { return }
     defer { closedir(dir) }
+    let parent = getpid()
     while let entry = readdir(dir) {
-        let tid = withUnsafeBytes(of: entry.pointee.d_name) { raw -> String in
+        let name = withUnsafeBytes(of: entry.pointee.d_name) { raw -> String in
             String(cString: raw.baseAddress!.assumingMemoryBound(to: CChar.self))
         }
-        if tid == "." || tid == ".." { continue }
-        let fd = open("/proc/self/task/\(tid)/children", O_RDONLY)
+        guard let pid = pid_t(name) else { continue }
+        let fd = open("/proc/\(name)/stat", O_RDONLY)
         guard fd >= 0 else { continue }
-        defer { close(fd) }
-        var contents: [UInt8] = []
-        var buffer = [UInt8](repeating: 0, count: 4096)
-        while true {
-            let count = read(fd, &buffer, buffer.count)
-            guard count > 0 else { break }
-            contents += buffer[0..<count]
-        }
-        for field in contents.split(separator: UInt8(ascii: " ")) {
-            if let pid = pid_t(String(decoding: field, as: UTF8.self)) {
-                _ = kill(pid, SIGKILL)
-            }
-        }
+        var buffer = [UInt8](repeating: 0, count: 1024)
+        let count = read(fd, &buffer, buffer.count)
+        close(fd)
+        guard count > 0 else { continue }
+        // The line is "pid (comm) state ppid ...". `comm` can contain spaces
+        // and parentheses, so read the fields after its last ")".
+        let stat = buffer[0..<count]
+        guard let commEnd = stat.lastIndex(of: UInt8(ascii: ")")) else { continue }
+        let fields = stat[(commEnd + 1)...].split(separator: UInt8(ascii: " "))
+        guard fields.count > 1,
+            let ppid = pid_t(String(decoding: fields[1], as: UTF8.self)),
+            ppid == parent
+        else { continue }
+        _ = kill(pid, SIGKILL)
     }
 }
 #endif
