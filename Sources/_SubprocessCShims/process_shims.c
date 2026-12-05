@@ -930,6 +930,37 @@ static int _close_range(unsigned int first, unsigned int last, unsigned int flag
     return syscall(SYS_close_range, first, last, flags);
 }
 
+// The child sets its credentials with raw system calls rather than libc's
+// setgroups(), setgid() and setuid(). In a multithreaded process, libc applies
+// those to every thread (glibc's setxid, musl's __synccall) under locks that
+// another thread of the parent may have held at the moment of clone3(), so
+// the child could block forever before reaching execve(). The child has a
+// single thread, so the raw system call already covers all of it. 32-bit
+// architectures also have older 16-bit ID calls; use the 32-bit ones there.
+static int _subprocess_child_setgroups(int count, const gid_t *groups) {
+#if defined(SYS_setgroups32)
+    return syscall(SYS_setgroups32, count, groups);
+#else
+    return syscall(SYS_setgroups, count, groups);
+#endif
+}
+
+static int _subprocess_child_setgid(gid_t gid) {
+#if defined(SYS_setgid32)
+    return syscall(SYS_setgid32, gid);
+#else
+    return syscall(SYS_setgid, gid);
+#endif
+}
+
+static int _subprocess_child_setuid(uid_t uid) {
+#if defined(SYS_setuid32)
+    return syscall(SYS_setuid32, uid);
+#else
+    return syscall(SYS_setuid, uid);
+#endif
+}
+
 int _subprocess_install_sigchld_handler(void (*handler)(int)) {
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
@@ -938,6 +969,10 @@ int _subprocess_install_sigchld_handler(void (*handler)(int)) {
     sigemptyset(&sa.sa_mask);
     return sigaction(SIGCHLD, &sa, NULL);
 }
+#else
+#define _subprocess_child_setgroups setgroups
+#define _subprocess_child_setgid setgid
+#define _subprocess_child_setuid setuid
 #endif
 
 // FIXME: once FreeBSD 15.1 can be required, set posix_spawnattr_setprocdescp_np
@@ -1245,7 +1280,7 @@ int _subprocess_fork_exec(
             // POSIX doesn't define setgroups (only getgroups) and therefore makes no guarantee of async-signal-safety,
             // but we'll assume in practice it should be async-signal-safe on any reasonable platform based on the fact
             // that getgroups is async-signal-safe.
-            if (setgroups(number_of_sgroups, sgroups) != 0) {
+            if (_subprocess_child_setgroups(number_of_sgroups, sgroups) != 0) {
                 write_error_and_exit;
             }
         }
@@ -1254,13 +1289,13 @@ int _subprocess_fork_exec(
         // the capabilities/privileges, so a following setgid() would fail
         // with EPERM. https://github.com/swiftlang/swift-subprocess/issues/342
         if (gid != NULL) {
-            if (setgid(*gid) != 0) {
+            if (_subprocess_child_setgid(*gid) != 0) {
                 write_error_and_exit;
             }
         }
 
         if (uid != NULL) {
-            if (setuid(*uid) != 0) {
+            if (_subprocess_child_setuid(*uid) != 0) {
                 write_error_and_exit;
             }
         }
