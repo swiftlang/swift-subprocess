@@ -226,6 +226,52 @@ extension SubprocessLinuxTests {
             )
         }
     }
+
+    /// Changing the child's user ID used to wedge it forever when another
+    /// thread was creating or exiting a thread at the moment of the spawn:
+    /// libc's `setuid()` applies the change to every thread of a
+    /// multithreaded process under locks that the `clone3()` child could
+    /// inherit held, and so it blocked before reaching `execve()`.
+    ///
+    /// Runs in an exit test with a watchdog because a wedged child makes
+    /// `run()` wait forever rather than fail.
+    @Test(.timeLimit(.minutes(2)))
+    func testRunDoesNotDeadlockWhenChangingUserIDWhileThreadsStart() async {
+        await #expect(processExitsWith: .success) {
+            // Fail rather than hang if a spawn wedges. A wedged child holds
+            // the exit test's back channel, so take the whole process group,
+            // children included, down with it.
+            try #require(setpgid(0, 0) == 0)
+            _ = try pthread_create {
+                sleep(60)
+                kill(0, SIGKILL)
+            }
+
+            // Another thread that keeps starting and joining threads.
+            _ = try pthread_create {
+                while true {
+                    if let thread = try? pthread_create({}) {
+                        pthread_join(thread, nil)
+                    }
+                }
+            }
+
+            // Setting the user ID can't be expressed with posix_spawn, so
+            // these spawns take the clone3 fallback path. Switching to our
+            // own user ID needs no privileges.
+            var platformOptions = PlatformOptions()
+            platformOptions.userID = getuid()
+            for _ in 0..<300 {
+                let result = try await Subprocess.run(
+                    .path("/bin/true"),
+                    platformOptions: platformOptions,
+                    output: .discarded,
+                    error: .discarded
+                )
+                try #require(result.terminationStatus.isSuccess)
+            }
+        }
+    }
 }
 
 /// Counts the open process descriptors in the current process by scanning
