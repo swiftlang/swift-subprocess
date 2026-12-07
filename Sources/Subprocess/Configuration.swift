@@ -1284,9 +1284,13 @@ internal struct CreatedPipe: ~Copyable, Sendable {
                 )
             }
             guard let childEnd, childEnd != INVALID_HANDLE_VALUE else {
+                // Read the error before CloseHandle() can overwrite it, and
+                // close the server end, which nothing else owns yet.
+                let errorCode = GetLastError()
+                CloseHandle(parentEnd)
                 throw .asyncIOFailed(
                     reason: "CreateFileW failed",
-                    underlyingError: SubprocessError.WindowsError(win32Error: GetLastError())
+                    underlyingError: SubprocessError.WindowsError(win32Error: errorCode)
                 )
             }
             switch purpose {
