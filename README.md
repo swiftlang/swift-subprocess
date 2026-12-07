@@ -348,6 +348,29 @@ let result = try await run(.path(...), platformOptions: platformOptions)
 See the `PlatformOptions` documentation for a complete list of configurable parameters on each platform.
 
 
+### Typed Commands
+
+A string array can't tell a typo from a flag, and the only way to test a command line is to run the program. The `SubprocessCommands` library describes a program's command line as a Swift type, so the compiler checks it and tests can assert the exact arguments without spawning anything:
+
+```swift
+import Subprocess
+import SubprocessCommands
+
+struct Echo: OutputCommand {
+    var words: [String]
+
+    func configuration() -> Configuration {
+        Configuration(executable: .name("echo"), arguments: Arguments(words))
+    }
+}
+
+let output = try await Echo(words: ["hello", "world"]).output(limit: 1024)
+```
+
+Add the `SubprocessCommands` product of this package to your target's dependencies, next to `Subprocess`.
+
+The `GenerateTypedCommands` build-tool plugin can generate these types from a tool's `--experimental-dump-help` output, or from a short hand-written description in the same format, so that `Commands.git(.workingDir("/repo")).commit(.message("initial"))` is checked by the compiler. It works with SwiftPM targets; targets in an Xcode project are not supported yet. See the `SubprocessCommands` documentation, the [design proposal](Documentation/Proposals/typed-commands.md), and the runnable package in [Examples/TypedCommands](Examples/TypedCommands).
+
 ### Cross-Platform Support
 
 `Subprocess` provides feature parity across all supported platforms, along with platform-specific options for each.

@@ -1,0 +1,582 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "abstract": "Perform operations on Swift SDKs.",
+    "arguments": [
+      {
+        "abstract": "Show the version.",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "long",
+            "name": "version"
+          }
+        ],
+        "preferredName": {
+          "kind": "long",
+          "name": "version"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "version"
+      },
+      {
+        "abstract": "Show help information.",
+        "isOptional": true,
+        "isRepeating": false,
+        "kind": "flag",
+        "names": [
+          {
+            "kind": "longWithSingleDash",
+            "name": "help"
+          },
+          {
+            "kind": "short",
+            "name": "h"
+          },
+          {
+            "kind": "long",
+            "name": "help"
+          }
+        ],
+        "preferredName": {
+          "kind": "longWithSingleDash",
+          "name": "help"
+        },
+        "shouldDisplay": true,
+        "parsingStrategy": "default",
+        "valueName": "help"
+      }
+    ],
+    "commandName": "sdk",
+    "subcommands": [
+      {
+        "abstract": "Installs a given Swift SDK bundle to a location discoverable by SwiftPM. If the artifact bundle is at a remote location, it's downloaded to local filesystem first.",
+        "arguments": [
+          {
+            "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "package-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "package-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "package-path"
+          },
+          {
+            "abstract": "Specify the shared cache directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "cache-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "cache-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "cache-path"
+          },
+          {
+            "abstract": "Specify the shared configuration directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "config-path"
+          },
+          {
+            "abstract": "Specify the shared security directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "security-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "security-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "security-path"
+          },
+          {
+            "abstract": "Specify a custom scratch directory path (default .build)",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "scratch-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "scratch-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "scratch-path"
+          },
+          {
+            "abstract": "Path to the directory containing installed Swift SDKs",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdks-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdks-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdks-path"
+          },
+          {
+            "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolset"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolset"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolset"
+          },
+          {
+            "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "pkg-config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "pkg-config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "pkg-config-path"
+          },
+          {
+            "abstract": "A local filesystem path or a URL of a Swift SDK bundle to install.",
+            "isOptional": false,
+            "isRepeating": false,
+            "kind": "positional",
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "bundle-path-or-url"
+          },
+          {
+            "abstract": "The checksum of the bundle generated with `swift package compute-checksum`.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "checksum"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "checksum"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "checksum"
+          },
+          {
+            "abstract": "Show the version.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "version"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "version"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "version"
+          },
+          {
+            "abstract": "Show help information.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "help"
+              },
+              {
+                "kind": "short",
+                "name": "h"
+              },
+              {
+                "kind": "long",
+                "name": "help"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "help"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "help"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-path"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "build-path"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "multiroot-data-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "multiroot-data-file"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "multiroot-data-file"
+          }
+        ],
+        "commandName": "install",
+        "superCommands": [
+          "swift",
+          "sdk"
+        ]
+      },
+      {
+        "abstract": "Removes a previously installed Swift SDK bundle from the filesystem.",
+        "arguments": [
+          {
+            "abstract": "Specify the package path to operate on (default current directory). This changes the working directory before any other operation",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "package-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "package-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "package-path"
+          },
+          {
+            "abstract": "Specify the shared cache directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "cache-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "cache-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "cache-path"
+          },
+          {
+            "abstract": "Specify the shared configuration directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "config-path"
+          },
+          {
+            "abstract": "Specify the shared security directory path",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "security-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "security-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "security-path"
+          },
+          {
+            "abstract": "Specify a custom scratch directory path (default .build)",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "scratch-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "scratch-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "scratch-path"
+          },
+          {
+            "abstract": "Path to the directory containing installed Swift SDKs",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "swift-sdks-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "swift-sdks-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "swift-sdks-path"
+          },
+          {
+            "abstract": "Specify a toolset JSON file to use when building for the target platform. Use the option multiple times to specify more than one toolset. Toolsets will be merged in the order they're specified into a single final toolset for the current build.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "toolset"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "toolset"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "toolset"
+          },
+          {
+            "abstract": "Specify alternative path to search for pkg-config `.pc` files. Use the option multiple times to\nspecify more than one path.",
+            "isOptional": true,
+            "isRepeating": true,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "pkg-config-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "pkg-config-path"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "pkg-config-path"
+          },
+          {
+            "abstract": "Name of the Swift SDK bundle or ID of the Swift SDK to remove from the filesystem.",
+            "isOptional": false,
+            "isRepeating": false,
+            "kind": "positional",
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "sdk-id-or-bundle-name"
+          },
+          {
+            "abstract": "Show the version.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "long",
+                "name": "version"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "version"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "version"
+          },
+          {
+            "abstract": "Show help information.",
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "flag",
+            "names": [
+              {
+                "kind": "longWithSingleDash",
+                "name": "help"
+              },
+              {
+                "kind": "short",
+                "name": "h"
+              },
+              {
+                "kind": "long",
+                "name": "help"
+              }
+            ],
+            "preferredName": {
+              "kind": "longWithSingleDash",
+              "name": "help"
+            },
+            "shouldDisplay": true,
+            "parsingStrategy": "default",
+            "valueName": "help"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "build-path"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "build-path"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "build-path"
+          },
+          {
+            "isOptional": true,
+            "isRepeating": false,
+            "kind": "option",
+            "names": [
+              {
+                "kind": "long",
+                "name": "multiroot-data-file"
+              }
+            ],
+            "preferredName": {
+              "kind": "long",
+              "name": "multiroot-data-file"
+            },
+            "shouldDisplay": false,
+            "parsingStrategy": "default",
+            "valueName": "multiroot-data-file"
+          }
+        ],
+        "commandName": "remove",
+        "superCommands": [
+          "swift",
+          "sdk"
+        ]
+      }
+    ]
+  }
+}

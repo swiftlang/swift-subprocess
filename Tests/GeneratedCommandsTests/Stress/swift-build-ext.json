@@ -1,0 +1,12 @@
+{
+  "arguments": [
+    {
+      "path": "pkg-config-path",
+      "type": "file"
+    },
+    {
+      "path": "package-path",
+      "type": "file"
+    }
+  ]
+}

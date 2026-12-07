@@ -1,0 +1,10 @@
+{
+  "arguments": [
+    { "path": "jobs", "type": "int" },
+    { "path": "ratio", "type": "double" },
+    { "path": "strict", "type": "bool" },
+    { "path": "output", "style": "equals" },
+    { "path": "include_dir", "type": "file", "style": "joined" },
+    { "path": "count", "type": "int" }
+  ]
+}

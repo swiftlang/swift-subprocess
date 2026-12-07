@@ -1,0 +1,13 @@
+{
+  "subcommands": {
+    "build": {
+      "file": "swift-build.json"
+    },
+    "package": {
+      "file": "swift-package.json"
+    },
+    "sdk": {
+      "file": "swift-sdk.json"
+    }
+  }
+}

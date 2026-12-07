@@ -1,0 +1,5 @@
+{
+  "namespace": "Commands",
+  "access": "internal",
+  "include": ["Commands/*.json"]
+}
