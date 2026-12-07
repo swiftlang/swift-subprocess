@@ -328,6 +328,10 @@ public func run<
                             // example with EPIPE after the child closed its
                             // standard input) so the descriptor isn't leaked.
                             try? await inputWriter.finish()
+                            if let cancellation = error as? CancellationError {
+                                // Don't throw yet: `run` might have caused this cancellation itself.
+                                return .inputCancelled(cancellation)
+                            }
                             throw error
                         }
                         try await inputWriter.finish()
@@ -417,12 +421,19 @@ public func run<
 
             var capturedOutput: Output.OutputType?
             var capturedError: Error.OutputType?
+            var cancelledAfterTermination = false
             while let groupResult = try await group.next() {
                 switch groupResult {
                 case .inputWritten:
                     continue
+                case .inputCancelled(let cancellation):
+                    // If we didn't cancel the group, rethrow the cancellation error.
+                    guard cancelledAfterTermination, !Task.isCancelled else {
+                        throw cancellation
+                    }
                 case .processTerminated:
                     // The child exited. Cancel any still-running tasks so the drain can complete.
+                    cancelledAfterTermination = true
                     group.cancelAll()
                 case .standardOutputCaptured(let output):
                     capturedOutput = output
@@ -461,6 +472,8 @@ private enum _RunGroupResult<Output: OutputProtocol, Error: OutputProtocol> {
     case standardOutputCaptured(Output.OutputType)
     case standardErrorCaptured(Error.OutputType)
     case inputWritten
+    /// The input source threw `CancellationError`.
+    case inputCancelled(CancellationError)
     case processTerminated
 }
 
