@@ -4023,7 +4023,7 @@ extension SubprocessIntegrationTests {
     }
 
     #if SubprocessFoundation
-    func testProcessExitsBeforeInputComplete() async throws {
+    @Test func testProcessExitsBeforeInputComplete() async throws {
         // An input source that never yields and never finishes, paired with a
         // child that exits immediately.
         let neverEndingInput = AsyncStream<Data> { _ in
@@ -4049,6 +4049,99 @@ extension SubprocessIntegrationTests {
         #expect(result.terminationStatus == .exited(0))
     }
     #endif // SubprocessFoundation
+
+    @Test(.timeLimit(.minutes(1)))
+    func testInputCancelledAfterProcessExitsReportsTerminationStatus() async throws {
+        // `run` cancels the input when the child exits. An input that throws
+        // `CancellationError` in response must not hide the exit status.
+        #if os(Windows)
+        let setup = TestSetup(
+            executable: .name("cmd.exe"),
+            arguments: ["/c", "exit 3"]
+        )
+        #else
+        let setup = TestSetup(
+            executable: .path("/bin/sh"),
+            arguments: ["-c", "exit 3"]
+        )
+        #endif
+        let result = try await _run(
+            setup,
+            input: StalledUntilCancelledInput(),
+            output: .discarded,
+            error: .discarded
+        )
+        #expect(result.terminationStatus == .exited(3))
+    }
+
+    #if !os(Windows)
+    @Test(.timeLimit(.minutes(1)))
+    func testInputCancelledAfterChildConsumesItReportsTerminationStatus() async throws {
+        // Mirrors proxying a terminal: the input yields one line and then
+        // stalls without reaching end-of-file. The child reads the line,
+        // echoes it, and exits.
+        let setup = TestSetup(
+            executable: .path("/bin/sh"),
+            arguments: ["-c", "read line; echo \"$line\"; exit 3"]
+        )
+        let result = try await _run(
+            setup,
+            input: StalledUntilCancelledInput(prefix: Array("hello\n".utf8)),
+            output: .string(limit: 64),
+            error: .discarded
+        )
+        #expect(result.terminationStatus == .exited(3))
+        #expect(result.standardOutput.trimmingNewLineAndQuotes() == "hello")
+    }
+    #endif
+
+    @Test(.timeLimit(.minutes(1)))
+    func testCallerCancellationWithStalledInputStillThrows() async throws {
+        // Here the caller cancels, not `run`, so `run` must still throw.
+        #if os(Windows)
+        let setup = TestSetup(
+            executable: .name("powershell.exe"),
+            arguments: ["-Command", "Start-Sleep -Seconds 9999"]
+        )
+        #else
+        let setup = TestSetup(
+            executable: .name("sleep"),
+            arguments: ["9999"]
+        )
+        #endif
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let task = Task {
+            try await _run(
+                setup,
+                input: StalledUntilCancelledInput(onStart: startedContinuation),
+                output: .discarded,
+                error: .discarded
+            )
+        }
+        // Cancel only after the input starts, so the child is running.
+        var iterator = started.makeAsyncIterator()
+        _ = await iterator.next()
+        task.cancel()
+        await #expect(throws: CancellationError.self) {
+            try await task.value
+        }
+    }
+}
+
+/// An input that writes `prefix`, then waits until cancelled and throws
+/// `CancellationError`. That's how reading a terminal that never sends
+/// end-of-file behaves.
+private struct StalledUntilCancelledInput: InputProtocol {
+    var prefix: [UInt8] = []
+    var onStart: AsyncStream<Void>.Continuation? = nil
+
+    func write(with writer: StandardInputWriter) async throws {
+        self.onStart?.yield()
+        if !self.prefix.isEmpty {
+            _ = try await writer.write(self.prefix)
+        }
+        try await Task.sleep(for: .seconds(9999))
+    }
 }
 
 // MARK: - Resource Management Tests
