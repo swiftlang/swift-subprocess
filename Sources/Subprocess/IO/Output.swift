@@ -137,15 +137,18 @@ public struct BytesOutput: OutputProtocol, ErrorOutputProtocol {
     ) async throws(SubprocessError) -> [UInt8] {
         var result: [UInt8] = []
         do {
+            let bufferSize = AsyncIO.queryPipeBufferSize(for: diskIO.descriptor())
             var maxLength = self.maxSize
             if maxLength != .max {
                 // Read one extra byte to detect output that exceeds the
                 // limit.
                 maxLength += 1
-                // Reserve capacity to avoid reallocations.
-                result.reserveCapacity(maxLength)
+                // The limit is only an upper bound and is often far larger
+                // than the actual output, so reserve room for the first read
+                // rather than for the whole limit, which may not be
+                // allocatable.
+                result.reserveCapacity(min(maxLength, bufferSize))
             }
-            let bufferSize = AsyncIO.queryPipeBufferSize(for: diskIO.descriptor())
 
             while result.count < maxLength {
                 let remaining = maxLength - result.count
@@ -369,14 +372,18 @@ extension OutputProtocol {
 
         var result: [UInt8] = []
         do {
+            let bufferSize = AsyncIO.queryPipeBufferSize(for: diskIO.descriptor())
             var maxLength = self.maxSize
             if maxLength != .max {
                 // Read one extra byte to detect output that exceeds the
                 // limit.
                 maxLength += 1
-                result.reserveCapacity(maxLength)
+                // The limit is only an upper bound and is often far larger
+                // than the actual output, so reserve room for the first read
+                // rather than for the whole limit, which may not be
+                // allocatable.
+                result.reserveCapacity(min(maxLength, bufferSize))
             }
-            let bufferSize = AsyncIO.queryPipeBufferSize(for: diskIO.descriptor())
 
             while result.count < maxLength {
                 let remaining = maxLength - result.count
