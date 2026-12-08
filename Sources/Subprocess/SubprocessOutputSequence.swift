@@ -570,8 +570,7 @@ extension SubprocessOutputSequence.StringSequence {
         ///
         /// Iterating the output throws a ``SubprocessError`` if a line exceeds this
         /// limit. The limit is in code units of the sequence's encoding, and the
-        /// separator that ends a line counts toward it, so a line of exactly this
-        /// many code units throws when its separator arrives.
+        /// separator that ends a line counts toward the limit.
         case maxLineLength(Int)
     }
 
