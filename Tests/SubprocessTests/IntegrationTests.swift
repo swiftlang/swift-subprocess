@@ -1406,6 +1406,39 @@ extension SubprocessIntegrationTests {
         }
     }
 
+    @Test func testOutputLimitLargerThanMemory() async throws {
+        // A limit is an upper bound, not an allocation size: collecting a few
+        // bytes with a huge limit must not try to reserve the whole limit.
+        let limit = 1 << 50
+        #if os(Windows)
+        let setup = TestSetup(
+            executable: .name("cmd.exe"),
+            arguments: ["/c", "echo hello"]
+        )
+        #else
+        let setup = TestSetup(
+            executable: .path("/bin/echo"),
+            arguments: ["hello"]
+        )
+        #endif
+        let stringResult = try await _run(
+            setup,
+            input: .none,
+            output: .string(limit: limit),
+            error: .string(limit: limit)
+        )
+        #expect(stringResult.standardOutput.trimmingNewLineAndQuotes() == "hello")
+        #expect(stringResult.standardError == "")
+
+        let bytesResult = try await _run(
+            setup,
+            input: .none,
+            output: .bytes(limit: limit),
+            error: .discarded
+        )
+        #expect(String(decoding: bytesResult.standardOutput, as: UTF8.self).trimmingNewLineAndQuotes() == "hello")
+    }
+
     #if SubprocessFoundation
     @Test func testBytesOutput() async throws {
         #if os(Windows)
