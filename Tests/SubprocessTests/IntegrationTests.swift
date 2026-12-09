@@ -319,6 +319,36 @@ extension SubprocessIntegrationTests {
             output == "Data Content"
         )
     }
+
+    /// Byte arrays don't have to end in a null byte. Each one is copied into a
+    /// C string of its own length rather than read until a null turns up.
+    @Test func testArgumentsFromBytesWithoutNullTerminator() async throws {
+        let values = ["a", "bc", "Data Content", String(repeating: "x", count: 100)]
+        let result = try await Subprocess.run(
+            .path("/bin/sh"),
+            arguments: .init(
+                executablePathOverride: nil,
+                remainingValues: [Array("-c".utf8), Array(#"printf '%s|' "$@""#.utf8), Array("sh".utf8)]
+                    + values.map { Array($0.utf8) }
+            ),
+            output: .string(limit: 1024)
+        )
+        #expect(result.terminationStatus.isSuccess)
+        #expect(result.standardOutput == values.map { "\($0)|" }.joined())
+    }
+
+    @Test func testCreateCStringFromBytes() {
+        func cString(_ bytes: [UInt8]) -> String {
+            let pointer = bytes.createCString()
+            defer { pointer.deallocate() }
+            return String(cString: pointer)
+        }
+        #expect(cString([]) == "")
+        #expect(cString(Array("abc".utf8)) == "abc")
+        #expect(cString(Array("abc\0".utf8)) == "abc")
+        // The copy stops at the first null byte, as `strdup` does.
+        #expect(cString(Array("ab\0cd".utf8)) == "ab")
+    }
     #endif
 }
 
@@ -643,6 +673,26 @@ extension SubprocessIntegrationTests {
             error: .discarded
         )
         #expect(result.terminationStatus == .exited(1))
+    }
+
+    /// Raw environment entries don't have to end in a null byte.
+    @Test func testEnvironmentRawBytesWithoutNullTerminator() async throws {
+        let setup = TestSetup(
+            executable: .path("/bin/sh"),
+            arguments: ["-c", "printf '%s|%s' \"$FIRST\" \"$SECOND\""],
+            environment: .custom([
+                Array("FIRST=1".utf8),
+                Array("SECOND=two".utf8),
+            ])
+        )
+        let result = try await _run(
+            setup,
+            input: .none,
+            output: .string(limit: 32),
+            error: .discarded
+        )
+        #expect(result.terminationStatus.isSuccess)
+        #expect(result.standardOutput == "1|two")
     }
 
     @Test func testEnvironmentPathWithNonDirectoryPaths() async throws {

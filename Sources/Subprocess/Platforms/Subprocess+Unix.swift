@@ -241,7 +241,7 @@ extension Environment {
             }
         case .rawBytes(let rawBytesArray):
             for rawBytes in rawBytesArray {
-                env.append(strdup(rawBytes))
+                env.append(rawBytes.createCString())
             }
         }
         env.append(nil)
