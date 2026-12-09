@@ -903,6 +903,28 @@ extension Configuration {
     #endif
 }
 
+extension Array where Element == UInt8 {
+    /// Copies these bytes into a newly allocated, null-terminated C string.
+    ///
+    /// The bytes need not end in a null byte. Passing the array to `strdup`
+    /// directly would read past its end looking for one. The copy stops at the
+    /// first null byte, as `strdup` would. The caller deallocates the result.
+    internal func createCString() -> UnsafeMutablePointer<CChar> {
+        let length = self.firstIndex(of: 0) ?? self.count
+        let cString = UnsafeMutablePointer<CChar>.allocate(capacity: length + 1)
+        if length > 0 {
+            self.withUnsafeBytes { bytes in
+                UnsafeMutableRawPointer(cString).copyMemory(
+                    from: bytes.baseAddress!,
+                    byteCount: length
+                )
+            }
+        }
+        cString[length] = 0
+        return cString
+    }
+}
+
 internal enum StringOrRawBytes: Sendable, Hashable {
     case string(String)
     case rawBytes([UInt8])
@@ -917,11 +939,7 @@ internal enum StringOrRawBytes: Sendable, Hashable {
             return strdup(string)
             #endif
         case .rawBytes(let rawBytes):
-            #if os(Windows)
-            return _strdup(rawBytes)
-            #else
-            return strdup(rawBytes)
-            #endif
+            return rawBytes.createCString()
         }
     }
 
