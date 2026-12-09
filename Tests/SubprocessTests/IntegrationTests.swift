@@ -645,6 +645,43 @@ extension SubprocessIntegrationTests {
         #expect(result.terminationStatus == .exited(1))
     }
 
+    /// An inherited value that isn't valid UTF-8 reaches the child byte for
+    /// byte, whether or not other variables are updated.
+    @Test func testEnvironmentInheritKeepsNonUTF8Values() async throws {
+        let key = "SubprocessTestNonUTF8"
+        // "a", 0xFF, "b": 0xFF never appears in valid UTF-8
+        let value: [CChar] = [0x61, CChar(bitPattern: 0xFF), 0x62, 0]
+        #expect(setenv(key, value, 1) == 0)
+        defer {
+            unsetenv(key)
+        }
+
+        for environment in [
+            Environment.inherit,
+            Environment.inherit.updating(["SubprocessTestOther": "other"]),
+        ] {
+            let result = try await Subprocess.run(
+                .path("/usr/bin/printenv"),
+                arguments: [key],
+                environment: environment,
+                output: .bytes(limit: 32),
+                error: .discarded
+            )
+            #expect(result.terminationStatus.isSuccess)
+            #expect(result.standardOutput == [0x61, 0xFF, 0x62, 0x0A])
+        }
+
+        // An update still replaces the inherited value
+        let result = try await Subprocess.run(
+            .path("/usr/bin/printenv"),
+            arguments: [key],
+            environment: .inherit.updating([.init(key): "replaced"]),
+            output: .string(limit: 32),
+            error: .discarded
+        )
+        #expect(result.standardOutput == "replaced\n")
+    }
+
     @Test func testEnvironmentPathWithNonDirectoryPaths() async throws {
         // This test makes sure we can handle environment path value like
         // PATH="$PATH:$HOME/Desktop/.DS_Store"
