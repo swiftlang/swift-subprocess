@@ -218,21 +218,37 @@ extension Environment {
         var env: [UnsafeMutablePointer<CChar>?] = []
         switch self.config {
         case .inherit(let updates):
-            var current = Self.currentEnvironmentValues()
             for (key, value) in updates {
-                // Remove the value from current to override it
-                // If the `value` is nil, we effectively "unset"
-                // this value from current
-                current.removeValue(forKey: key)
+                // A `nil` value unsets the variable, so only add the rest
                 if let value {
                     let fullString = "\(key)=\(value)"
                     env.append(strdup(fullString))
                 }
             }
-            // Add the rest of `current` to env
-            for (key, value) in current {
-                let fullString = "\(key)=\(value)"
-                env.append(strdup(fullString))
+            // Copy the rest of the current environment byte for byte, so a
+            // value that isn't valid UTF-8 reaches the child unchanged rather
+            // than with its bytes replaced by U+FFFD.
+            Self.withCopiedEnv { entries in
+                // Keep the last entry for each name, skipping overridden ones.
+                // Names are compared as bytes, so two names that aren't UTF-8
+                // aren't merged by decoding to the same string.
+                var lastEntryIndex: [[UInt8]: Int] = [:]
+                for (index, entry) in entries.enumerated() {
+                    guard let delimiter = strchr(entry, Int32(UInt8(ascii: "="))) else {
+                        continue
+                    }
+                    let keyBytes = UnsafeRawBufferPointer(
+                        start: entry,
+                        count: entry.distance(to: delimiter)
+                    )
+                    let key = Key(String(decoding: keyBytes, as: UTF8.self))
+                    if updates.index(forKey: key) == nil {
+                        lastEntryIndex[Array(keyBytes)] = index
+                    }
+                }
+                for index in lastEntryIndex.values.sorted() {
+                    env.append(strdup(entries[index]))
+                }
             }
         case .custom(let customValues):
             for (key, value) in customValues {
