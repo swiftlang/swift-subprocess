@@ -1,0 +1,12 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "dates",
+    "abstract": "Exercises each date format.",
+    "arguments": [
+      { "kind": "option", "valueName": "iso", "names": [{ "kind": "long", "name": "iso" }] },
+      { "kind": "option", "valueName": "day", "names": [{ "kind": "long", "name": "day" }] },
+      { "kind": "option", "valueName": "epoch", "names": [{ "kind": "long", "name": "epoch" }] }
+    ]
+  }
+}

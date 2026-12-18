@@ -37,9 +37,11 @@ package struct GeneratorConfiguration: Decodable, Sendable, Hashable {
     package var commands: [String: [String]]
     package var include: [String]
     package var exclude: [String]
+    /// Modules to import into the generated source, for the custom types an extension file names.
+    package var imports: [String]
 
     private enum CodingKeys: String, CodingKey {
-        case namespace, access, declareNamespace, includeHidden, include, exclude, commands, version
+        case namespace, access, declareNamespace, includeHidden, include, exclude, commands, imports, version
     }
 
     package init(
@@ -49,7 +51,8 @@ package struct GeneratorConfiguration: Decodable, Sendable, Hashable {
         includeHidden: Bool? = nil,
         include: [String] = [],
         exclude: [String] = [],
-        commands: [String: [String]] = [:]
+        commands: [String: [String]] = [:],
+        imports: [String] = []
     ) {
         self.namespace = namespace
         self.access = access
@@ -58,12 +61,13 @@ package struct GeneratorConfiguration: Decodable, Sendable, Hashable {
         self.include = include
         self.exclude = exclude
         self.commands = commands
+        self.imports = imports
     }
 
     package init(from decoder: any Decoder) throws {
         try rejectUnknownKeys(
             in: decoder,
-            allowed: ["namespace", "access", "declareNamespace", "includeHidden", "include", "exclude", "commands", "version"]
+            allowed: ["namespace", "access", "declareNamespace", "includeHidden", "include", "exclude", "commands", "imports", "version"]
         )
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.namespace = try c.decodeIfPresent(String.self, forKey: .namespace)
@@ -73,6 +77,7 @@ package struct GeneratorConfiguration: Decodable, Sendable, Hashable {
         self.include = try c.decodeIfPresent([String].self, forKey: .include) ?? []
         self.exclude = try c.decodeIfPresent([String].self, forKey: .exclude) ?? []
         self.commands = try c.decodeIfPresent([String: [String]].self, forKey: .commands) ?? [:]
+        self.imports = try c.decodeIfPresent([String].self, forKey: .imports) ?? []
         try validateSchemaVersion(try c.decodeIfPresent(Int.self, forKey: .version), in: c, key: .version)
     }
 

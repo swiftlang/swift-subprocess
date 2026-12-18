@@ -211,7 +211,7 @@ struct CommandLineTests {
         let cases: [(GeneratorError, String)] = [
             (.argumentHasNoName(command: "git commit"), "git commit"),
             (.optionHasNoSpelling(command: "git", argument: "x"), "'x'"),
-            (.unknownArgumentType(command: "git", path: "p", type: "blob"), "'blob'"),
+            (.invalidArgumentType(command: "git", path: "p", type: "blob"), "'blob'"),
             (.unknownOptionStyle(command: "git", path: "p", style: "wild"), "'wild'"),
             (.styleRequiresAnOption(command: "git", path: "p"), "can't have a style"),
             (.unknownCommand(tool: "git", path: "comit"), "'comit'"),

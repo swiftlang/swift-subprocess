@@ -42,7 +42,7 @@ struct EmitterGoldenTests {
     /// 500 KB, far too large to keep as a golden.
     @Test(arguments: [
         "dscl", "getent", "git", "gpg", "installer", "lipo", "make", "pkgbuild",
-        "pkgutil", "productbuild", "sha256sum", "strip", "tar",
+        "pkgutil", "productbuild", "sha256sum", "strip", "tar", "typed", "dates",
     ])
     func matchesGolden(name: String) throws {
         let info = try ToolInfo.decode(from: fixture("\(name).json"))

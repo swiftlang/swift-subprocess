@@ -65,24 +65,27 @@ package struct CommandExtensions: Decodable, Sendable, Hashable {
 package struct ArgumentExtension: Decodable, Sendable, Hashable {
     /// The dotted path to the argument, such as `--create.archive`.
     package var path: String
-    /// The Swift type to use for the argument, such as `file`.
+    /// The Swift type to use for the argument: `string`, `file`, `int`, `double`, `bool`, `date`, `uuid`, `url`, or any dotted type name such as `MyApp.Level`.
     package var type: String?
     /// How an option's value is spelled: `separate`, `equals`, or `joined`.
     package var style: String?
+    /// How a `date` argument is written: `iso8601` (the default), `date`, or `unix`.
+    package var format: String?
     /// The Swift name for the argument, replacing the one derived from its names. Use it when
     /// two arguments would get the same name, or one would clash with a member of the generated type.
     package var name: String?
 
     private enum CodingKeys: String, CodingKey {
-        case path, type, style, name
+        case path, type, style, format, name
     }
 
     package init(from decoder: any Decoder) throws {
-        try rejectUnknownKeys(in: decoder, allowed: ["path", "type", "style", "name"])
+        try rejectUnknownKeys(in: decoder, allowed: ["path", "type", "style", "format", "name"])
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.path = try c.decode(String.self, forKey: .path)
         self.type = try c.decodeIfPresent(String.self, forKey: .type)
         self.style = try c.decodeIfPresent(String.self, forKey: .style)
+        self.format = try c.decodeIfPresent(String.self, forKey: .format)
         self.name = try c.decodeIfPresent(String.self, forKey: .name)
     }
 }

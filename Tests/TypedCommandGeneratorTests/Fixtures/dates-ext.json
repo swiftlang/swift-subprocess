@@ -1,0 +1,7 @@
+{
+  "arguments": [
+    { "path": "iso", "type": "date", "format": "iso8601" },
+    { "path": "day", "type": "Date", "format": "date" },
+    { "path": "epoch", "type": "date", "format": "unix" }
+  ]
+}

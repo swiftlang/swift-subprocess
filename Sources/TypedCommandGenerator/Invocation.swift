@@ -186,6 +186,7 @@ package struct GeneratorInvocation: Sendable, Hashable {
                 options.includeHidden = value
             }
             options.commands = loaded.commands
+            options.imports = loaded.imports
         }
         if let namespace {
             options.namespace = namespace

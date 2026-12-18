@@ -1,0 +1,8 @@
+{
+  "arguments": [
+    { "path": "since", "type": "date", "format": "iso8601" },
+    { "path": "server", "type": "url" },
+    { "path": "level", "type": "TypedLevel" },
+    { "path": "id", "type": "uuid" }
+  ]
+}

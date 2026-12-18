@@ -1,0 +1,13 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "typed",
+    "abstract": "Exercises date, UUID, URL, and custom argument types.",
+    "arguments": [
+      { "kind": "option", "valueName": "since", "names": [{ "kind": "long", "name": "since" }] },
+      { "kind": "option", "valueName": "server", "names": [{ "kind": "long", "name": "server" }] },
+      { "kind": "option", "valueName": "level", "names": [{ "kind": "long", "name": "level" }] },
+      { "kind": "positional", "valueName": "id" }
+    ]
+  }
+}

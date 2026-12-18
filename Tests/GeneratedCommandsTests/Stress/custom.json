@@ -1,0 +1,10 @@
+{
+  "serializationVersion": 0,
+  "command": {
+    "commandName": "custom",
+    "abstract": "A custom argument type, generated and compiled by the plugin.",
+    "arguments": [
+      { "kind": "option", "valueName": "level", "names": [{ "kind": "long", "name": "level" }] }
+    ]
+  }
+}
