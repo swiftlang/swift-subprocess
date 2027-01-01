@@ -366,22 +366,6 @@ public final actor StandardInputWriter: Sendable {
 }
 
 extension StringProtocol {
-    #if SubprocessFoundation
-    private func convertEncoding<Encoding: Unicode.Encoding>(
-        _ encoding: Encoding.Type
-    ) -> String.Encoding? {
-        switch encoding {
-        case is UTF8.Type:
-            return .utf8
-        case is UTF16.Type:
-            return .utf16
-        case is UTF32.Type:
-            return .utf32
-        default:
-            return nil
-        }
-    }
-    #endif
     package func byteArray<Encoding: Unicode.Encoding>(using encoding: Encoding.Type) -> [UInt8]? {
         if Encoding.self == Unicode.ASCII.self {
             let isASCII = self.utf8.allSatisfy {
@@ -404,16 +388,18 @@ extension StringProtocol {
                 }
             }
         }
-        #if SubprocessFoundation
-        if let stringEncoding = self.convertEncoding(encoding),
-            let encoded = self.data(using: stringEncoding)
-        {
-            return Array(encoded)
+        if Encoding.self == UTF32.self {
+            // Encode each scalar ourselves, like UTF-16 above: Foundation's
+            // `.utf32` prepends a byte order mark, which the child would read
+            // as a leading U+FEFF.
+            return self.unicodeScalars.flatMap { scalar in
+                var uint32: UInt32 = scalar.value
+                return withUnsafeBytes(of: &uint32) { ptr in
+                    Array(ptr)
+                }
+            }
         }
         return nil
-        #else
-        return nil
-        #endif
     }
 }
 

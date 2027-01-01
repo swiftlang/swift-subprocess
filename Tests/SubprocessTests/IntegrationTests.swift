@@ -996,6 +996,38 @@ extension SubprocessIntegrationTests {
         )
     }
 
+    @Test func testStringInputEncodesUTF16AndUTF32WithoutByteOrderMark() {
+        // Each code unit in native byte order, with no byte order mark,
+        // matching how `StringOutput` and `strings(as:)` decode them.
+        let content = "hé€😀"
+        let utf16 = Array(content.utf16).flatMap { codeUnit in
+            withUnsafeBytes(of: codeUnit) { Array($0) }
+        }
+        let utf32 = content.unicodeScalars.flatMap { scalar in
+            withUnsafeBytes(of: scalar.value) { Array($0) }
+        }
+        #expect(content.byteArray(using: UTF16.self) == utf16)
+        #expect(content.byteArray(using: UTF32.self) == utf32)
+    }
+
+    #if !os(Windows)
+    @Test func testStringInputRoundTripsAsUTF32() async throws {
+        let content = "hé€😀\n"
+        let setup = TestSetup(
+            executable: .path("/bin/cat"),
+            arguments: []
+        )
+        let catResult = try await _run(
+            setup,
+            input: .string(content, using: UTF32.self),
+            output: .string(limit: .max, encoding: UTF32.self),
+            error: .discarded
+        )
+        #expect(catResult.terminationStatus.isSuccess)
+        #expect(catResult.standardOutput == content)
+    }
+    #endif
+
     @Test func testArrayInput() async throws {
         let content = randomString(length: 64)
         #if os(Windows)
